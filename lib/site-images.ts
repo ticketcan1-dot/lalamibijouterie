@@ -20,47 +20,37 @@ export type Frame = { label: string; w: number; h: number };
 export const IMAGE_SLOTS: { key: SlotKey; title: string; where: string; frames: Frame[] }[] = [
   {
     key: "hero1",
-    title: "Grande photo",
-    where: "Accueil, mosaïque : grande photo à gauche",
+    title: "Photo d'ouverture",
+    where: "Accueil : grande photo plein écran tout en haut, derrière le titre",
     frames: [
-      { label: "Ordinateur", w: 520, h: 600 },
-      { label: "Téléphone", w: 230, h: 440 },
+      { label: "Ordinateur", w: 560, h: 480 },
+      { label: "Téléphone", w: 230, h: 470 },
     ],
   },
   {
     key: "hero2",
-    title: "Petite photo 1",
-    where: "Accueil, mosaïque : en haut à droite",
-    frames: [
-      { label: "Ordinateur", w: 254, h: 192 },
-      { label: "Téléphone", w: 108, h: 138 },
-    ],
+    title: "Petite photo « La maison »",
+    where: "Accueil, section « La maison Lalami » : petite photo carrée en bas à gauche",
+    frames: [{ label: "Carré", w: 220, h: 220 }],
   },
   {
     key: "hero3",
-    title: "Petite photo 2",
-    where: "Accueil, mosaïque : au milieu à droite",
-    frames: [
-      { label: "Ordinateur", w: 254, h: 192 },
-      { label: "Téléphone", w: 108, h: 138 },
-    ],
+    title: "Photo « Pièce signature » 1",
+    where: "Accueil, section « Pièce signature » : photo carrée du haut (si le bijou n'a qu'une photo)",
+    frames: [{ label: "Carré", w: 220, h: 220 }],
   },
   {
     key: "hero4",
-    title: "Petite photo 3 « Nouveautés »",
-    where: "Accueil, mosaïque : en bas à droite (lien vers les nouveautés)",
-    frames: [
-      { label: "Ordinateur", w: 254, h: 192 },
-      { label: "Téléphone", w: 108, h: 138 },
-    ],
+    title: "Photo « Pièce signature » 2",
+    where: "Accueil, section « Pièce signature » : photo carrée du bas",
+    frames: [{ label: "Carré", w: 220, h: 220 }],
   },
   {
     key: "editorial",
-    title: "Photo du bandeau",
-    where: "Accueil : fond du bandeau noir « Acheter en toute confiance » · page Notre boutique",
+    title: "Photo « La maison »",
+    where: "Accueil : grande photo en arche de la section « La maison Lalami » · page Notre boutique",
     frames: [
-      { label: "Bandeau (ordinateur)", w: 640, h: 200 },
-      { label: "Bandeau (téléphone)", w: 175, h: 380 },
+      { label: "Arche (accueil)", w: 320, h: 400 },
       { label: "Notre boutique", w: 320, h: 240 },
     ],
   },
