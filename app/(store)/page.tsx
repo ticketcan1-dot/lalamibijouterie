@@ -9,7 +9,7 @@ import { InstagramIcon, WhatsAppIcon } from "@/components/ui/SocialIcons";
 import { HAS_ADDRESS, SOCIAL_LINKS, STORE } from "@/lib/constants";
 import { getBestSellers, getCollections, getHomeImages, getNewArrivals } from "@/lib/data";
 import { formatPrice } from "@/lib/format";
-import { imageStyle } from "@/lib/site-images";
+import { DEFAULT_HOME_IMAGES, imageStyle } from "@/lib/site-images";
 import { focusStyle } from "@/lib/image-focus";
 
 export const revalidate = 3600;
@@ -31,9 +31,33 @@ export default async function HomePage() {
   const signature = bestSellers[0];
   const signatureExtras = signature ? signature.images.slice(1, 3) : [];
   const slides: HeroSlide[] = [
-    { image: h1, alt: "Collier et bague Lalami portés", eyebrow: "Bijoutier joaillier · depuis 1981", title: "L’or, notre", script: "héritage", text: "Depuis 1981, Lalami façonne et sélectionne des bijoux en or 18 carats. Notre héritage inspire notre futur.", cta: { label: "Découvrir la collection", href: "/boutique" } },
-    { image: h2, alt: "Collier en or porté", eyebrow: "Colliers & bagues", title: "La grâce", script: "au quotidien", text: "Des colliers et des bagues en or 18 carats, pensés pour être portés chaque jour.", cta: { label: "Voir les colliers", href: "/collections/colliers" } },
-    { image: h3, alt: "Écrin Lalami Haute Joaillerie", eyebrow: "L’écrin Lalami", title: "Un cadeau", script: "inoubliable", text: "Chaque bijou est livré dans son écrin, partout au Maroc, avec paiement à la livraison.", cta: { label: "Idées cadeaux", href: "/boutique?prix=cadeaux" } },
+    {
+      image: h1,
+      alt: h1.url === DEFAULT_HOME_IMAGES.hero1.url ? "Bracelet en or à pierre verte sur travertin ivoire" : "",
+      eyebrow: "Bijoutier joaillier · depuis 1981",
+      title: "L’or, notre",
+      script: "héritage",
+      text: "Des bijoux en or 18 carats, choisis avec soin à Casablanca depuis 1981.",
+      cta: { label: "Découvrir la collection", href: "/boutique" },
+    },
+    {
+      image: h2,
+      alt: h2.url === DEFAULT_HOME_IMAGES.hero2.url ? "Collier en or avec pendentif en perle sur soie champagne" : "",
+      eyebrow: "Colliers & bagues",
+      title: "La grâce",
+      script: "au quotidien",
+      text: "Des colliers et des bagues en or 18 carats, à porter chaque jour.",
+      cta: { label: "Voir les colliers", href: "/collections/colliers" },
+    },
+    {
+      image: h3,
+      alt: h3.url === DEFAULT_HOME_IMAGES.hero3.url ? "Créoles en or sculpté sur pierre claire" : "",
+      eyebrow: "L’écrin Lalami",
+      title: "Un cadeau",
+      script: "inoubliable",
+      text: "Chaque bijou est livré dans son écrin, partout au Maroc.",
+      cta: { label: "Idées cadeaux", href: "/boutique?prix=cadeaux" },
+    },
   ];
   // Galerie « Instagram » : une photo par bijou, les plus récents d'abord
   const gallery = [...newest, ...bestSellers]
@@ -42,8 +66,8 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* 1. Ouverture : diaporama plein écran (photos modifiables dans Admin → Photos du site) */}
-      <HeroSlider slides={slides} badges={["Or 18 carats", "Depuis 1981", "Paiement à la livraison", "Livraison partout au Maroc"]} />
+      {/* 1. Ouverture : diaporama (photos modifiables dans Admin → Photos du site) */}
+      <HeroSlider slides={slides} />
 
       {/* 2. Bandeau doré défilant */}
       <div className="overflow-hidden border-y border-sable bg-champagne py-4 text-bordeaux-800" aria-hidden>

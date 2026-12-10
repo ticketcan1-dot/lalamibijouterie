@@ -21,28 +21,28 @@ export const IMAGE_SLOTS: { key: SlotKey; title: string; where: string; frames: 
   {
     key: "hero1",
     title: "Diaporama · photo 1",
-    where: "Accueil : photo 1 du diaporama plein écran tout en haut (« L'or, notre héritage »)",
+    where: "Accueil : photo 1 du diaporama tout en haut (« L'or, notre héritage »)",
     frames: [
-      { label: "Ordinateur", w: 600, h: 380 },
-      { label: "Téléphone", w: 210, h: 440 },
+      { label: "Ordinateur", w: 752, h: 520 },
+      { label: "Téléphone", w: 364, h: 243 },
     ],
   },
   {
     key: "hero2",
     title: "Diaporama · photo 2",
-    where: "Accueil : photo 2 du diaporama plein écran tout en haut (« La grâce au quotidien »)",
+    where: "Accueil : photo 2 du diaporama tout en haut (« La grâce au quotidien »)",
     frames: [
-      { label: "Ordinateur", w: 600, h: 380 },
-      { label: "Téléphone", w: 210, h: 440 },
+      { label: "Ordinateur", w: 752, h: 520 },
+      { label: "Téléphone", w: 364, h: 243 },
     ],
   },
   {
     key: "hero3",
     title: "Diaporama · photo 3",
-    where: "Accueil : photo 3 du diaporama plein écran tout en haut (« Un cadeau inoubliable »)",
+    where: "Accueil : photo 3 du diaporama tout en haut (« Un cadeau inoubliable »)",
     frames: [
-      { label: "Ordinateur", w: 600, h: 380 },
-      { label: "Téléphone", w: 210, h: 440 },
+      { label: "Ordinateur", w: 752, h: 520 },
+      { label: "Téléphone", w: 364, h: 243 },
     ],
   },
   {
@@ -63,11 +63,17 @@ export const IMAGE_SLOTS: { key: SlotKey; title: string; where: string; frames: 
 ];
 
 export const DEFAULT_HOME_IMAGES: HomeImages = {
-  hero1: { url: EDITORIAL_IMAGES.hero[0], x: 50, y: 50, z: 1 },
-  hero2: { url: EDITORIAL_IMAGES.hero[1], x: 50, y: 50, z: 1 },
-  hero3: { url: EDITORIAL_IMAGES.hero[2], x: 50, y: 50, z: 1 },
+  hero1: { url: "/images/hero/bracelet.webp", x: 50, y: 50, z: 1 },
+  hero2: { url: "/images/hero/collier.webp", x: 50, y: 50, z: 1 },
+  hero3: { url: "/images/hero/creoles.webp", x: 50, y: 50, z: 1 },
   hero4: { url: EDITORIAL_IMAGES.hero[3], x: 50, y: 50, z: 1 },
   editorial: { url: EDITORIAL_IMAGES.editorial, x: 50, y: 50, z: 1 },
+};
+
+const previousHeroUrls: Partial<Record<SlotKey, string>> = {
+  hero1: EDITORIAL_IMAGES.hero[0],
+  hero2: EDITORIAL_IMAGES.hero[1],
+  hero3: EDITORIAL_IMAGES.hero[2],
 };
 
 const clamp = (n: unknown) => (typeof n === "number" && Number.isFinite(n) ? Math.min(100, Math.max(0, n)) : 50);
@@ -80,7 +86,8 @@ export function normalizeHomeImages(value: unknown): HomeImages {
     const s = v[key];
     if (s && typeof s.url === "string" && (s.url.startsWith("https://") || s.url.startsWith("/images/"))) {
       const z = typeof s.z === "number" && Number.isFinite(s.z) ? Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, s.z)) : 1;
-      out[key] = { url: s.url, x: clamp(s.x), y: clamp(s.y), z };
+      const url = s.url === previousHeroUrls[key] ? DEFAULT_HOME_IMAGES[key].url : s.url;
+      out[key] = { url, x: clamp(s.x), y: clamp(s.y), z };
     }
   }
   return out;

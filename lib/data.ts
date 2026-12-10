@@ -205,4 +205,4 @@ async function fetchHomeImages(): Promise<HomeImages> {
   if (error || !data) return DEFAULT_HOME_IMAGES;
   return normalizeHomeImages(data.value);
 }
-export const getHomeImages = unstable_cache(fetchHomeImages, ["getHomeImages", "v2"], cacheOptions);
+export const getHomeImages = unstable_cache(fetchHomeImages, ["getHomeImages", "v3"], cacheOptions);
