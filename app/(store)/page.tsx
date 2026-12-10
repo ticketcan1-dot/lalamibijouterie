@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight, Banknote, Clock, Gem, MapPin, MessageCircle, Phone, Truck } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { HeroSlider, type HeroSlide } from "@/components/home/HeroSlider";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { ProductCarousel } from "@/components/ui/ProductCarousel";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
@@ -27,6 +28,12 @@ export default async function HomePage() {
   const instagram = SOCIAL_LINKS.find((s) => s.icon === "instagram")?.href;
   const { hero1: h1, hero2: h2, hero3: h3, hero4: h4, editorial } = photos;
   const signature = bestSellers[0];
+  const signatureExtras = signature ? signature.images.slice(1, 3) : [];
+  const slides: HeroSlide[] = [
+    { image: h1, alt: "Collier et bague Lalami portés", eyebrow: "Bijoutier joaillier · depuis 1981", title: "L’or, notre", script: "héritage", text: "Depuis 1981, Lalami façonne et sélectionne des bijoux en or 18 carats. Notre héritage inspire notre futur.", cta: { label: "Découvrir la collection", href: "/boutique" } },
+    { image: h2, alt: "Collier en or porté", eyebrow: "Colliers & bagues", title: "La grâce", script: "au quotidien", text: "Des colliers et des bagues en or 18 carats, pensés pour être portés chaque jour.", cta: { label: "Voir les colliers", href: "/collections/colliers" } },
+    { image: h3, alt: "Écrin Lalami Haute Joaillerie", eyebrow: "L’écrin Lalami", title: "Un cadeau", script: "inoubliable", text: "Chaque bijou est livré dans son écrin, partout au Maroc, avec paiement à la livraison.", cta: { label: "Idées cadeaux", href: "/boutique?prix=cadeaux" } },
+  ];
   // Galerie « Instagram » : une photo par bijou, les plus récents d'abord
   const gallery = [...newest, ...bestSellers]
     .filter((p, i, all) => p.images[0] && all.findIndex((x) => x.id === p.id) === i)
@@ -34,55 +41,8 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* 1. Ouverture plein écran, bleu nuit et or */}
-      <section className="relative -mt-px overflow-hidden bg-bordeaux-950 text-white">
-        <div className="absolute inset-y-0 right-0 w-full lg:w-[62%]">
-          <Image src={h1.url} alt="Bijoux Lalami portés" fill priority sizes="(min-width:1024px) 62vw, 100vw" className="object-cover" style={imageStyle(h1)} />
-          {/* Fondu vers le bleu nuit pour la lisibilité du texte */}
-          <div className="absolute inset-0 bg-gradient-to-t from-bordeaux-950 via-bordeaux-950/55 to-bordeaux-950/10 lg:bg-gradient-to-r lg:from-bordeaux-950 lg:via-bordeaux-950/35 lg:to-transparent" />
-        </div>
-        <div className="pointer-events-none absolute inset-4 rounded-[2rem] border border-or-300/20 md:inset-6" aria-hidden />
-
-        <div className="container relative flex min-h-[calc(100svh-104px)] items-end pb-16 pt-24 md:items-center md:pb-24">
-          <Reveal className="max-w-xl md:pl-6 lg:pl-12">
-            <p className="eyebrow flex items-center gap-3 text-or-300">
-              <span className="h-px w-10 bg-or-300/70" /> Bijoutier joaillier · Casablanca
-            </p>
-            <h1 className="display mt-6 text-[52px] leading-[0.98] sm:text-[68px] lg:text-[88px]">
-              L&apos;or,
-              <br />
-              notre <span className="font-script text-[1.05em] font-normal text-or-300">héritage</span>
-            </h1>
-            <p className="mt-7 max-w-md text-[16px] leading-relaxed text-white/75 md:text-[17px]">
-              Depuis 1981, Lalami façonne et sélectionne des bijoux en or 18 carats. Notre héritage inspire notre futur.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Link href="/boutique" className="btn-gold px-8">
-                Découvrir la collection <ArrowRight className="h-4 w-4" />
-              </Link>
-              {whatsapp && (
-                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn-outline-light">
-                  <WhatsAppIcon className="h-4 w-4" /> Conseil WhatsApp
-                </a>
-              )}
-            </div>
-            <dl className="mt-14 grid max-w-md grid-cols-3 gap-6 border-t border-white/15 pt-7">
-              <div>
-                <dt className="text-[11px] uppercase tracking-[0.18em] text-white/50">Maison</dt>
-                <dd className="mt-1 font-serif text-[28px] text-or-200">1981</dd>
-              </div>
-              <div>
-                <dt className="text-[11px] uppercase tracking-[0.18em] text-white/50">Or</dt>
-                <dd className="mt-1 font-serif text-[28px] text-or-200">18 k</dd>
-              </div>
-              <div>
-                <dt className="text-[11px] uppercase tracking-[0.18em] text-white/50">Paiement</dt>
-                <dd className="mt-2 text-[14px] font-medium text-or-200">À la livraison</dd>
-              </div>
-            </dl>
-          </Reveal>
-        </div>
-      </section>
+      {/* 1. Ouverture : diaporama plein écran (photos modifiables dans Admin → Photos du site) */}
+      <HeroSlider slides={slides} badges={["Or 18 carats", "Depuis 1981", "Paiement à la livraison", "Livraison partout au Maroc"]} />
 
       {/* 2. Bandeau doré défilant */}
       <div className="overflow-hidden border-y border-or-500/30 bg-bordeaux-900 py-4 text-or-200" aria-hidden>
@@ -134,7 +94,7 @@ export default async function HomePage() {
           </div>
           <div className="absolute -bottom-8 -left-4 hidden w-[42%] overflow-hidden rounded-2xl border-[6px] border-white shadow-xl sm:block">
             <div className="relative aspect-square">
-              <Image src={h2.url} alt="" fill sizes="220px" className="object-cover" style={imageStyle(h2)} />
+              <Image src={h4.url} alt="" fill sizes="220px" className="object-cover" style={imageStyle(h4)} />
             </div>
           </div>
           <div className="absolute -right-3 top-10 flex h-28 w-28 flex-col items-center justify-center rounded-full bg-bordeaux-950 text-center text-or-200 shadow-xl md:h-32 md:w-32">
@@ -210,16 +170,18 @@ export default async function HomePage() {
             </Reveal>
             <Reveal delay={0.1} className="lg:col-span-7">
               <div className="grid grid-cols-5 gap-4">
-                <Link href={`/produit/${signature.slug}`} className="group relative col-span-3 aspect-[3/4] overflow-hidden rounded-[1.75rem] ring-1 ring-or-300/20">
+                <Link href={`/produit/${signature.slug}`} className={`group relative aspect-[3/4] ${signatureExtras.length ? "col-span-3" : "col-span-5 sm:col-span-3 sm:col-start-2"} overflow-hidden rounded-[1.75rem] ring-1 ring-or-300/20`}>
                   <Image src={signature.images[0]} alt={signature.name} fill sizes="(min-width:1024px) 34vw, 60vw" className="object-cover transition-transform duration-[1.2s] ease-luxe group-hover:scale-105" />
                 </Link>
-                <div className="col-span-2 flex flex-col gap-4 pt-12">
-                  {[signature.images[1] ?? h3.url, h4.url].map((src, i) => (
-                    <div key={i} className="relative aspect-square overflow-hidden rounded-[1.5rem] ring-1 ring-or-300/20">
-                      <Image src={src} alt="" fill sizes="(min-width:1024px) 22vw, 40vw" className="object-cover" style={i === 1 ? imageStyle(h4) : !signature.images[1] ? imageStyle(h3) : undefined} />
-                    </div>
-                  ))}
-                </div>
+                {signatureExtras.length > 0 && (
+                  <div className="col-span-2 flex flex-col gap-4 pt-12">
+                    {signatureExtras.map((src) => (
+                      <div key={src} className="relative aspect-square overflow-hidden rounded-[1.5rem] ring-1 ring-or-300/20">
+                        <Image src={src} alt="" fill sizes="(min-width:1024px) 22vw, 40vw" className="object-cover" />
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </Reveal>
           </div>

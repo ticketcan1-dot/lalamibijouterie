@@ -20,29 +20,35 @@ export type Frame = { label: string; w: number; h: number };
 export const IMAGE_SLOTS: { key: SlotKey; title: string; where: string; frames: Frame[] }[] = [
   {
     key: "hero1",
-    title: "Photo d'ouverture",
-    where: "Accueil : grande photo plein écran tout en haut, derrière le titre",
+    title: "Diaporama · photo 1",
+    where: "Accueil : photo 1 du diaporama plein écran tout en haut (« L'or, notre héritage »)",
     frames: [
-      { label: "Ordinateur", w: 560, h: 480 },
-      { label: "Téléphone", w: 230, h: 470 },
+      { label: "Ordinateur", w: 600, h: 380 },
+      { label: "Téléphone", w: 210, h: 440 },
     ],
   },
   {
     key: "hero2",
-    title: "Petite photo « La maison »",
-    where: "Accueil, section « La maison Lalami » : petite photo carrée en bas à gauche",
-    frames: [{ label: "Carré", w: 220, h: 220 }],
+    title: "Diaporama · photo 2",
+    where: "Accueil : photo 2 du diaporama plein écran tout en haut (« La grâce au quotidien »)",
+    frames: [
+      { label: "Ordinateur", w: 600, h: 380 },
+      { label: "Téléphone", w: 210, h: 440 },
+    ],
   },
   {
     key: "hero3",
-    title: "Photo « Pièce signature » 1",
-    where: "Accueil, section « Pièce signature » : photo carrée du haut (si le bijou n'a qu'une photo)",
-    frames: [{ label: "Carré", w: 220, h: 220 }],
+    title: "Diaporama · photo 3",
+    where: "Accueil : photo 3 du diaporama plein écran tout en haut (« Un cadeau inoubliable »)",
+    frames: [
+      { label: "Ordinateur", w: 600, h: 380 },
+      { label: "Téléphone", w: 210, h: 440 },
+    ],
   },
   {
     key: "hero4",
-    title: "Photo « Pièce signature » 2",
-    where: "Accueil, section « Pièce signature » : photo carrée du bas",
+    title: "Petite photo « La maison »",
+    where: "Accueil, section « La maison Lalami » : petite photo carrée en bas à gauche",
     frames: [{ label: "Carré", w: 220, h: 220 }],
   },
   {
