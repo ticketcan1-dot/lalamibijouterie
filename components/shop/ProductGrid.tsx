@@ -17,7 +17,7 @@ export function ProductGrid({ products }: { products: Product[] }) {
   }
 
   return (
-    <RevealGroup className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 md:gap-x-6 md:gap-y-14 xl:grid-cols-4" stagger={0.05}>
+    <RevealGroup className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6 md:gap-y-14 xl:grid-cols-4" stagger={0.05}>
       {products.map((p, i) => (
         <RevealItem key={p.id}>
           <ProductCard product={p} priority={i < 4} />

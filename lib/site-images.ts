@@ -24,8 +24,8 @@ export const IMAGE_SLOTS: { key: SlotKey; title: string; where: string; frames: 
     title: "Diaporama · photo 1",
     where: "Accueil : photo 1 du diaporama tout en haut (« L'or, notre héritage »)",
     frames: [
-      { label: "Ordinateur", w: 746, h: 460 },
-      { label: "Téléphone", w: 358, h: 201 },
+      { label: "Ordinateur", w: 752, h: 520 },
+      { label: "Téléphone", w: 364, h: 228 },
     ],
   },
   {
@@ -34,8 +34,8 @@ export const IMAGE_SLOTS: { key: SlotKey; title: string; where: string; frames: 
     title: "Diaporama · photo 2",
     where: "Accueil : photo 2 du diaporama tout en haut (« La grâce au quotidien »)",
     frames: [
-      { label: "Ordinateur", w: 746, h: 460 },
-      { label: "Téléphone", w: 358, h: 201 },
+      { label: "Ordinateur", w: 752, h: 520 },
+      { label: "Téléphone", w: 364, h: 228 },
     ],
   },
   {
@@ -44,8 +44,8 @@ export const IMAGE_SLOTS: { key: SlotKey; title: string; where: string; frames: 
     title: "Diaporama · photo 3",
     where: "Accueil : photo 3 du diaporama tout en haut (« Un cadeau inoubliable »)",
     frames: [
-      { label: "Ordinateur", w: 746, h: 460 },
-      { label: "Téléphone", w: 358, h: 201 },
+      { label: "Ordinateur", w: 752, h: 520 },
+      { label: "Téléphone", w: 364, h: 228 },
     ],
   },
   {

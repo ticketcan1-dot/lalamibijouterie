@@ -16,7 +16,7 @@ type ProductCardProps = {
 };
 
 /** Carte produit moderne : photo arrondie sur fond gris clair, infos alignées à gauche, étiquettes en pastilles. */
-export function ProductCard({ product, priority, sizes = "(min-width:1280px) 22vw, (min-width:640px) 33vw, 46vw", className }: ProductCardProps) {
+export function ProductCard({ product, priority, sizes = "(min-width:1280px) 22vw, (min-width:768px) 33vw, 50vw", className }: ProductCardProps) {
   const [main, hover] = product.images;
   const soldOut = product.stock <= 0;
   const promo = getPromo(product.price, product.compare_at_price);
@@ -24,7 +24,7 @@ export function ProductCard({ product, priority, sizes = "(min-width:1280px) 22v
 
   return (
     <div className={cn("group relative", className)}>
-      <div className="relative aspect-[5/4] overflow-hidden rounded-xl bg-bordeaux-50 md:aspect-[4/5] md:rounded-2xl">
+      <div className="relative aspect-[9/10] overflow-hidden md:aspect-[4/5] rounded-2xl bg-bordeaux-50">
         <Link href={href} tabIndex={-1} aria-hidden className="absolute inset-0 block cursor-pointer">
           {main ? (
             <Image
@@ -49,7 +49,7 @@ export function ProductCard({ product, priority, sizes = "(min-width:1280px) 22v
               style={focusStyle(hover)}
             />
           )}
-          <div className="pointer-events-none absolute left-2 right-2 top-2 flex flex-wrap items-center gap-1 md:left-3 md:right-3 md:top-3 md:gap-1.5">
+          <div className="pointer-events-none absolute left-3 right-3 top-3 flex flex-wrap items-center gap-1.5">
             {soldOut && <span className="rounded-full bg-bordeaux-900 px-3 py-1 text-[11px] font-semibold text-white">Épuisé</span>}
             {promo && !soldOut && <span className="rounded-full bg-or-400 px-2.5 py-1 text-[11px] font-bold tabular-nums text-bordeaux-950">−{promo.percent} %</span>}
             {product.is_new && !soldOut && <span className="rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-bordeaux-900 shadow-sm">Nouveau</span>}
@@ -63,7 +63,7 @@ export function ProductCard({ product, priority, sizes = "(min-width:1280px) 22v
         </Link>
         <QuickAdd product={product} />
       </div>
-      <Link href={href} className="relative block cursor-pointer pb-1 pt-2 md:pb-2 md:pt-3.5">
+      <Link href={href} className="relative block cursor-pointer pb-2 pt-3.5">
         {product.collection && <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-or-700">{product.collection.name}</p>}
         <h3 className="mt-1 line-clamp-2 text-[14px] font-medium leading-snug text-encre md:text-[15px]">{product.name}</h3>
         <p className="mt-1.5 flex flex-wrap items-baseline gap-x-2 tabular-nums">

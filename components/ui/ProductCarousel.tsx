@@ -39,16 +39,16 @@ export function ProductCarousel({ products, label }: { products: Product[]; labe
       <div
         ref={track}
         onScroll={measure}
-        className="scrollbar-none -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto scroll-smooth px-5 md:-mx-8 md:scroll-px-8 md:gap-6 md:px-8 xl:-mx-12 xl:scroll-px-12 xl:px-12"
+        className="scrollbar-none -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto scroll-smooth px-5 md:-mx-8 md:scroll-px-8 md:gap-6 md:px-8 xl:-mx-12 xl:scroll-px-12 xl:px-12"
       >
         {products.map((p) => (
-          <div key={p.id} className="w-[calc((100%_-_0.75rem)/2)] shrink-0 snap-start sm:w-[calc((100%_-_1.5rem)/3)] md:w-[31%] lg:w-[23%] xl:w-[19%]">
-            <ProductCard product={p} sizes="(min-width:1280px) 19vw, (min-width:1024px) 23vw, (min-width:768px) 31vw, (min-width:640px) 33vw, 46vw" />
+          <div key={p.id} className="w-[60%] shrink-0 snap-start sm:w-[42%] md:w-[31%] lg:w-[23%] xl:w-[19%]">
+            <ProductCard product={p} sizes="(min-width:1280px) 19vw, (min-width:1024px) 23vw, (min-width:768px) 31vw, (min-width:640px) 42vw, 60vw" />
           </div>
         ))}
       </div>
 
-      <div className="mt-4 flex items-center gap-5 md:mt-8">
+      <div className="mt-8 flex items-center gap-6">
         <div className="relative h-px flex-1 bg-sable" aria-hidden>
           <div
             className="absolute inset-y-0 bg-bordeaux-900 transition-[left] duration-300"
