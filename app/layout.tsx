@@ -29,11 +29,11 @@ const script = Pinyon_Script({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: {
-    default: "Lalami Haute Joaillerie — Bijoux d'exception",
+    default: "Lalami Haute Joaillerie — Bijoux en or 18 carats à Casablanca",
     template: "%s | Lalami Haute Joaillerie",
   },
   description:
-    "Lalami Haute Joaillerie : bagues, colliers, bracelets et parures d'exception. Commande en ligne et paiement à la livraison partout au Maroc.",
+    "Lalami Haute Joaillerie, bijoutier joaillier en or 18 carats depuis 1981, Kissariat Al Haffari, Casablanca : bagues, colliers, bracelets, parures et montres. Commande en ligne et paiement à la livraison partout au Maroc.",
   openGraph: {
     type: "website",
     locale: "fr_FR",

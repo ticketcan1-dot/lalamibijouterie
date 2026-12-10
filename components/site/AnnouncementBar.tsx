@@ -5,8 +5,9 @@ import { useEffect, useState } from "react";
 
 const MESSAGES = [
   "Paiement à la livraison",
-  "Haute joaillerie · pièces d'exception",
-  "Commandez en ligne en quelques secondes",
+  "Or 18 carats · bijoutier joaillier depuis 1981",
+  "Boutique à Casablanca · 11h00 – 20h00",
+  "Commandez par téléphone : 06 68 04 77 09",
   "Livraison partout au Maroc",
 ];
 

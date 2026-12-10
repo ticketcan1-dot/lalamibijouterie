@@ -53,7 +53,7 @@ export function orderConfirmationEmail(order: OrderSummary, siteUrl: string) {
             <tr>
               <td align="center" style="background-color:#121A2B;padding:36px 24px 30px;">
                 <div style="${SERIF}font-size:30px;letter-spacing:4px;color:#FDFBF6;">LALAMI</div>
-                <div style="${SANS}font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#D7AC5A;margin-top:8px;">Haute joaillerie</div>
+                <div style="${SANS}font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#D7AC5A;margin-top:8px;">Or 18 carats depuis 1981</div>
               </td>
             </tr>
             <tr><td style="height:3px;background-color:#C0913F;line-height:3px;font-size:0;">&nbsp;</td></tr>

@@ -14,8 +14,8 @@ export const revalidate = 3600;
 const PERKS = [
   { icon: Banknote, title: "Paiement à la livraison", text: "Vous payez à la réception de votre bijou." },
   { icon: Truck, title: "Livraison au Maroc", text: "Votre commande arrive jusqu'à votre porte." },
-  { icon: Store, title: "Pièces d'exception", text: "Chaque bijou est choisi avec exigence pour sa qualité." },
-  { icon: MessageCircle, title: "Conseil personnalisé", text: "Une question ? Écrivez-nous, nous vous répondons rapidement." },
+  { icon: Store, title: "Boutique à Casablanca", text: "Venez voir et essayer nos bijoux à la Kissariat Al Haffari." },
+  { icon: MessageCircle, title: "Conseil personnalisé", text: "Une question ? Appelez-nous ou écrivez sur WhatsApp." },
 ];
 
 export default async function HomePage() {
@@ -29,7 +29,7 @@ export default async function HomePage() {
       <section className="container grid items-center gap-10 pb-16 pt-8 md:pt-12 lg:grid-cols-12 lg:gap-14 lg:pb-24">
         <Reveal className="lg:col-span-5">
           <p className="inline-flex items-center gap-2 rounded-full bg-champagne px-4 py-2 text-[12px] font-semibold text-bordeaux-800">
-            <Gem className="h-3.5 w-3.5 text-or-600" /> Haute joaillerie
+            <Gem className="h-3.5 w-3.5 text-or-600" /> Or 18 carats depuis 1981
           </p>
           <h1 className="display mt-6 text-[44px] text-bordeaux-900 sm:text-[56px] lg:text-[68px]">
             L&apos;éclat qui vous <span className="font-script text-[1.15em] font-normal tracking-normal text-or-600">ressemble</span>
@@ -49,8 +49,8 @@ export default async function HomePage() {
           </div>
           <dl className="mt-10 grid max-w-md grid-cols-2 gap-4 border-t border-sable pt-6">
             <div>
-              <dt className="text-[12px] text-taupe">Livraison</dt>
-              <dd className="mt-1 text-[15px] font-semibold text-bordeaux-900">Partout au Maroc</dd>
+              <dt className="text-[12px] text-taupe">Ouvert</dt>
+              <dd className="mt-1 text-[15px] font-semibold text-bordeaux-900">{STORE.hours}</dd>
             </div>
             <div>
               <dt className="text-[12px] text-taupe">Paiement</dt>
@@ -202,7 +202,7 @@ export default async function HomePage() {
                   <Phone className="h-[18px] w-[18px]" strokeWidth={1.7} />
                 </span>
                 <a href={STORE.phoneHref} className="font-semibold tabular-nums hover:text-or-700">
-                  {STORE.contactName} · {STORE.phone}
+                  {[STORE.contactName, STORE.phone].filter(Boolean).join(" · ")}
                 </a>
               </li>
             </ul>

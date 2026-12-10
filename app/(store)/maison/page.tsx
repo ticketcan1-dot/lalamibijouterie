@@ -11,16 +11,16 @@ import { imageStyle } from "@/lib/site-images";
 
 export const metadata: Metadata = {
   title: "Notre boutique",
-  description: "Lalami Haute Joaillerie : notre maison, nos services et nos engagements.",
+  description: "Lalami Haute Joaillerie, bijoutier joaillier en or 18 carats depuis 1981 : boutique à la Kissariat Al Haffari, Casablanca. Adresse, horaires, téléphone.",
 };
 
 const SERVICES = [
   { icon: Banknote, title: "Paiement à la livraison", text: "Vous réglez votre commande uniquement à sa réception." },
   { icon: Truck, title: "Livraison au Maroc", text: "Nous expédions votre bijou jusqu'à votre porte." },
-  { icon: Store, title: "Sélection exigeante", text: "Chaque pièce est choisie pour sa qualité et sa finition." },
-  { icon: MessageCircle, title: "Conseil personnalisé", text: "Photos, tailles, disponibilités : posez-nous vos questions." },
-  { icon: Gem, title: "Haute joaillerie", text: "Bagues, colliers, bracelets, boucles et parures pour chaque occasion." },
-  { icon: Phone, title: "Commande en ligne", text: "Commandez en quelques secondes, sans créer de compte." },
+  { icon: Store, title: "Essayage en boutique", text: "Venez voir et essayer les bijoux à la Kissariat Al Haffari avant d'acheter." },
+  { icon: MessageCircle, title: "Conseil sur WhatsApp", text: "Photos, tailles, disponibilités : posez-nous vos questions." },
+  { icon: Gem, title: "Or 18 carats", text: "Bagues, colliers, bracelets, boucles, parures et montres depuis 1981." },
+  { icon: Phone, title: "Commande par téléphone", text: `Appelez-nous au ${STORE.phone} pour commander.` },
 ];
 
 export const revalidate = 3600;
@@ -34,12 +34,12 @@ export default async function MaisonPage() {
       <section className="container grid items-center gap-10 py-12 md:py-20 lg:grid-cols-2 lg:gap-16">
         <Reveal>
           <p className="inline-flex items-center gap-2 rounded-full bg-champagne px-4 py-2 text-[12px] font-semibold text-bordeaux-800">
-            <Gem className="h-3.5 w-3.5 text-or-600" /> Haute joaillerie
+            <MapPin className="h-3.5 w-3.5 text-or-600" /> Kissariat Al Haffari, Casablanca
           </p>
           <h1 className="display mt-6 text-[42px] text-bordeaux-900 md:text-[60px]">Notre maison</h1>
           <p className="mt-6 max-w-lg text-[16px] leading-relaxed text-taupe">
-            Lalami Haute Joaillerie réunit des bagues, colliers, bracelets et parures d'exception, choisis avec exigence. Commandez en
-            ligne, payez à la livraison, et laissez-vous conseiller pour trouver le bijou qui vous ressemble.
+            Bijoutier joaillier en or 18 carats depuis 1981, Lalami vous accueille à la Kissariat Al Haffari, à Casablanca. Notre héritage
+            inspire notre futur : bagues, colliers, bracelets, parures et montres, en boutique et en ligne avec paiement à la livraison.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/boutique" className="btn-primary">
@@ -103,7 +103,7 @@ export default async function MaisonPage() {
               <li className="flex gap-4">
                 <Phone className="mt-0.5 h-5 w-5 shrink-0 text-or-300" strokeWidth={1.6} />
                 <a href={STORE.phoneHref} className="tabular-nums hover:text-white">
-                  {STORE.contactName} · {STORE.phone}
+                  {[STORE.contactName, STORE.phone].filter(Boolean).join(" · ")}
                 </a>
               </li>
             </ul>

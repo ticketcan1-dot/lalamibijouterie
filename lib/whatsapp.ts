@@ -2,7 +2,7 @@ import { formatPrice } from "@/lib/format";
 
 /** Numéro WhatsApp de la boutique (format international, sans « + »). */
 /** Vide tant que le numéro de la boutique n'est pas renseigné : les boutons WhatsApp sont alors masqués. */
-export const WHATSAPP_NUMBER = "";
+export const WHATSAPP_NUMBER = "212668047709";
 
 type Line = { name: string; quantity: number; price: number; size?: string | null };
 

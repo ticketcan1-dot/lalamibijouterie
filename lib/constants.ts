@@ -23,30 +23,30 @@ export const EDITORIAL_IMAGES = {
  * Un lien vide n'est pas affiché.
  */
 export const SOCIAL_LINKS: { label: string; href: string; icon: "instagram" | "facebook" | "tiktok" | "whatsapp" }[] = [
-  { label: "Instagram", href: "", icon: "instagram" },
+  { label: "Instagram", href: "https://www.instagram.com/lalamibijouterie/", icon: "instagram" },
   { label: "Facebook", href: "", icon: "facebook" },
   { label: "TikTok", href: "", icon: "tiktok" },
-  { label: "WhatsApp", href: "", icon: "whatsapp" },
+  { label: "WhatsApp", href: "https://wa.me/212668047709", icon: "whatsapp" },
 ];
 
 /**
  * Boutique physique et contact. Tant qu'un champ est vide, la partie du site qui l'utilise est masquée
  * (adresse + plan, horaires, téléphone).
  */
-const STORE_ADDRESS = "";
+const STORE_ADDRESS = "Bijouterie Lalami, Kissariat Al Haffari, Rue de Smyrne, Casablanca";
 
 export const STORE = {
-  tagline: "Des bijoux d'exception, choisis avec soin",
-  instagramHandle: "",
+  tagline: "Bijoutier joaillier, or 18 carats depuis 1981",
+  instagramHandle: "@lalamibijouterie",
   storeName: "Lalami Haute Joaillerie",
-  addressLine1: "",
-  addressLine2: "",
-  hours: "",
+  addressLine1: "Kissariat Al Haffari, rue de Smyrne",
+  addressLine2: "Casablanca",
+  hours: "11h00 – 20h00",
   closed: "",
   contactName: "",
-  phone: "",
-  phoneHref: "",
-  mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(STORE_ADDRESS)}`,
+  phone: "06 68 04 77 09",
+  phoneHref: "tel:+212668047709",
+  mapsUrl: "https://www.google.com/maps?q=Bijouterie+Lalami,+kissariat+Al+haffari,+Rue+de+Smyrne,+Casablanca+20000&ftid=0xda7cda1ce6cf897:0x9a537a15e29249e5",
   mapsEmbed: `https://www.google.com/maps?q=${encodeURIComponent(STORE_ADDRESS)}&output=embed`,
 };
 

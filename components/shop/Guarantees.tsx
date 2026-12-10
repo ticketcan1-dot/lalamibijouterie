@@ -7,7 +7,7 @@ const PAID = { icon: Truck, fr: `Livraison : ${SHIPPING_FEE} MAD`, ar: `ثمن �
 
 const ITEMS = [
   { icon: Banknote, fr: "Paiement à la livraison", ar: "الدفع عند الاستلام" },
-  { icon: MessageCircle, fr: "Conseil personnalisé", ar: "استشارة شخصية" },
+  { icon: MessageCircle, fr: "Conseil par téléphone ou WhatsApp", ar: "استشارة عبر الهاتف أو واتساب" },
 ];
 
 /** Garanties de la Maison, en français et en arabe. */
