@@ -63,14 +63,14 @@ export function CollectionForm({ collection, banner }: { collection?: Collection
             </div>
           </div>
         </Card>
-        <Card title="Visuel de la collection">
+        <Card title="1. Photo icône (accueil) — format normal / portrait">
           <ImageUploader name="image_url" initial={collection?.image_url ? [collection.image_url] : []} multiple={false} folder="collections" format="single" frames={COLLECTION_FRAMES} />
-          <p className="mt-3 text-[12px] text-taupe">Image des cartes de collection (accueil et page Collections). Format portrait conseillé.</p>
+          <p className="mt-3 text-[12px] text-taupe">Photo affichée comme icône de la collection sur la page d'accueil et sur la page Collections. Format portrait (vertical) conseillé.</p>
         </Card>
-        <Card title="Bandeau de la page de la collection">
+        <Card title="2. Photo du haut de la page — format horizontal">
           <ImageUploader name="banner_url" initial={banner ? [banner] : []} multiple={false} folder="collections" format="single" frames={COLLECTION_BANNER_FRAMES} />
           <p className="mt-3 text-[12px] text-taupe">
-            Grande image en haut de la page de la collection. Utilisez une photo <strong>paysage (horizontale)</strong>, haute résolution. Sans bandeau, l&apos;image de la collection
+            Grande photo affichée en haut quand on clique sur la collection. Utilisez une photo <strong>horizontale (paysage)</strong>, haute résolution. Si elle est vide, la photo icône
             ci-dessus est utilisée.
           </p>
         </Card>
