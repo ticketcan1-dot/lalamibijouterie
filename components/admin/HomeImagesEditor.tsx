@@ -59,13 +59,21 @@ export function HomeImagesEditor({ initial }: { initial: HomeImages }) {
       </div>
 
       {IMAGE_SLOTS.map((slot) => (
-        <SlotCard key={slot.key} title={slot.title} where={slot.where} frames={slot.frames} slotKey={slot.key} image={images[slot.key]} onChange={(img) => update(slot.key, img)} />
+        <SlotCard key={slot.key} title={slot.title} where={slot.where} frames={slot.frames} slotKey={slot.key} allowFullImage={slot.allowFullImage} image={images[slot.key]} onChange={(img) => update(slot.key, img)} />
       ))}
     </div>
   );
 }
 
-function SlotCard({ slotKey, title, where, frames, image, onChange }: { slotKey: SlotKey; title: string; where: string; frames: Frame[]; image: SiteImage; onChange: (img: SiteImage) => void }) {
+function SlotCard({ slotKey, title, where, frames, allowFullImage, image, onChange }: {
+  slotKey: SlotKey;
+  title: string;
+  where: string;
+  frames: Frame[];
+  allowFullImage?: boolean;
+  image: SiteImage;
+  onChange: (img: SiteImage) => void;
+}) {
   const input = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
@@ -84,8 +92,8 @@ function SlotCard({ slotKey, title, where, frames, image, onChange }: { slotKey:
       const supabase = createClient();
       const { error: upErr } = await supabase.storage.from("images").upload(path, light, { cacheControl: "31536000", contentType: light.type });
       if (upErr) throw upErr;
-      onChange({ url: supabase.storage.from("images").getPublicUrl(path).data.publicUrl, x: 50, y: 50, z: 1 });
-      setCropping(true); // comme sur WhatsApp : on recadre juste après avoir choisi la photo
+      onChange({ ...image, url: supabase.storage.from("images").getPublicUrl(path).data.publicUrl, x: 50, y: 50, z: 1 });
+      if (!image.showFullImage) setCropping(true);
     } catch (e) {
       setError(`Échec du téléversement : ${e instanceof Error ? e.message : "erreur inconnue"}`);
     } finally {
@@ -98,7 +106,7 @@ function SlotCard({ slotKey, title, where, frames, image, onChange }: { slotKey:
       title={title}
       action={
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={() => setCropping(true)} className="inline-flex min-h-[40px] items-center gap-2 rounded-md border border-sable px-3 text-[13px] text-bordeaux-900 hover:bg-champagne">
+          <button type="button" onClick={() => setCropping(true)} disabled={image.showFullImage} className="inline-flex min-h-[40px] items-center gap-2 rounded-md border border-sable px-3 text-[13px] text-bordeaux-900 hover:bg-champagne disabled:opacity-50">
             <Crop className="h-4 w-4" /> Recadrer
           </button>
           <button type="button" onClick={() => input.current?.click()} disabled={uploading} className="inline-flex min-h-[40px] items-center gap-2 rounded-md bg-bordeaux-900 px-4 text-[13px] text-white hover:bg-bordeaux-700 disabled:opacity-60">
@@ -109,9 +117,24 @@ function SlotCard({ slotKey, title, where, frames, image, onChange }: { slotKey:
       }
     >
       <p className="text-[13px] text-taupe">{where}</p>
-      <p className="mt-1 flex items-center gap-1.5 text-[12px] text-or-700">
-        <Move className="h-3.5 w-3.5" /> Cliquez sur « Recadrer » pour zoomer et positionner la photo (ou faites-la glisser directement dans un cadre).
-      </p>
+      {allowFullImage && (
+        <label className="mt-3 flex w-fit cursor-pointer items-center gap-2 text-[13px] font-medium text-bordeaux-900">
+          <input
+            type="checkbox"
+            checked={image.showFullImage === true}
+            onChange={(event) => onChange({ ...image, showFullImage: event.target.checked })}
+            className="size-4 accent-bordeaux-900"
+          />
+          Afficher la photo entière
+        </label>
+      )}
+      {image.showFullImage ? (
+        <p className="mt-1 text-[12px] text-taupe">La photo est centrée en entier sur fond champagne, dans les deux formats.</p>
+      ) : (
+        <p className="mt-1 flex items-center gap-1.5 text-[12px] text-or-700">
+          <Move className="h-3.5 w-3.5" /> Cliquez sur « Recadrer » pour zoomer et positionner la photo (ou faites-la glisser directement dans un cadre).
+        </p>
+      )}
       {error && (
         <p role="alert" className="mt-2 text-[13px] text-bordeaux-600">
           {error}
@@ -147,11 +170,12 @@ function Preview({ frame, image, onMove }: { frame: Frame; image: SiteImage; onM
   const h = Math.round(frame.h * scale);
 
   return (
-    <figure>
+    <figure className="max-w-full" style={{ width: w }}>
       <div
-        className="relative cursor-grab touch-none select-none overflow-hidden rounded-xl bg-bordeaux-50 ring-1 ring-sable active:cursor-grabbing"
-        style={{ width: w, height: h }}
+        className={`relative select-none overflow-hidden rounded-xl ring-1 ring-sable ${image.showFullImage ? "bg-champagne" : "cursor-grab touch-none bg-bordeaux-50 active:cursor-grabbing"}`}
+        style={{ aspectRatio: `${w} / ${h}` }}
         onPointerDown={(e) => {
+          if (image.showFullImage) return;
           e.currentTarget.setPointerCapture(e.pointerId);
           drag.current = { px: e.clientX, py: e.clientY, x: image.x, y: image.y };
         }}
@@ -159,18 +183,18 @@ function Preview({ frame, image, onMove }: { frame: Frame; image: SiteImage; onM
           const d = drag.current;
           if (!d) return;
           // Glisser vers la droite montre la partie gauche de la photo (le point de cadrage recule)
-          const x = Math.min(100, Math.max(0, d.x - ((e.clientX - d.px) / w) * (100 / image.z)));
-          const y = Math.min(100, Math.max(0, d.y - ((e.clientY - d.py) / h) * (100 / image.z)));
+          const x = Math.min(100, Math.max(0, d.x - ((e.clientX - d.px) / e.currentTarget.clientWidth) * (100 / image.z)));
+          const y = Math.min(100, Math.max(0, d.y - ((e.clientY - d.py) / e.currentTarget.clientHeight) * (100 / image.z)));
           onMove(Math.round(x), Math.round(y));
         }}
         onPointerUp={() => (drag.current = null)}
         onPointerCancel={() => (drag.current = null)}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={image.url} alt="" draggable={false} className="pointer-events-none h-full w-full object-cover" style={imageStyle(image)} />
+        <img src={image.url} alt="" draggable={false} className="pointer-events-none absolute inset-0 h-full w-full object-cover" style={imageStyle(image)} />
       </div>
       <figcaption className="mt-2 text-[12px] text-taupe">
-        {frame.label} · {frame.w}×{frame.h}{image.z > 1 ? ` · zoom ${Math.round(image.z * 100)} %` : ""}
+        {frame.label} · {frame.w}×{frame.h}{!image.showFullImage && image.z > 1 ? ` · zoom ${Math.round(image.z * 100)} %` : ""}
       </figcaption>
     </figure>
   );

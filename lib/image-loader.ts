@@ -30,7 +30,7 @@ export default function imageLoader({ src: raw, width, quality }: LoaderArgs) {
     url.searchParams.set("resize", "contain");
     return url.toString();
   }
-  if (width <= 750 && /^\/images\/hero\/(bracelet|collier|creoles)\.webp$/.test(src)) {
+  if (width <= 750 && /^\/images\/hero\/(bracelet|collier|creoles|joncs-arabesques)\.webp$/.test(src)) {
     return src.replace(".webp", "-750.webp");
   }
   const sep = src.includes("?") ? "&" : "?";

@@ -23,7 +23,7 @@ export function ProductGallery({ images, name, overlay }: { images: string[]; na
   };
 
   if (!list.length) {
-    return <div className="flex aspect-square items-center justify-center bg-[#F6F6F4] font-script text-6xl text-or-500">L</div>;
+    return <div className="flex aspect-[5/4] items-center md:aspect-square justify-center bg-[#F6F6F4] font-script text-6xl text-or-500">L</div>;
   }
 
   return (
@@ -33,8 +33,8 @@ export function ProductGallery({ images, name, overlay }: { images: string[]; na
         <div className="relative">
         <div ref={track} onScroll={onTrackScroll} className="scrollbar-none -mx-5 flex snap-x snap-mandatory overflow-x-auto">
           {list.map((src, i) => (
-            <div key={src} className="relative aspect-square w-full shrink-0 snap-center bg-[#F6F6F4]">
-              <Image src={src} alt={`${name} — vue ${i + 1}`} fill priority={i === 0} sizes="100vw" className="object-cover mix-blend-multiply" style={focusStyle(src)} />
+            <div key={src} className="relative aspect-[5/4] max-h-80 w-full shrink-0 snap-center bg-[#F6F6F4]">
+              <Image src={src} alt={`${name} — vue ${i + 1}`} fill priority={i === 0} sizes="100vw" className={cn("mix-blend-multiply", focusStyle(src) ? "object-cover" : "object-contain")} style={focusStyle(src)} />
             </div>
           ))}
         </div>

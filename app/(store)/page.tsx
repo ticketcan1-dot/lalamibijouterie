@@ -7,10 +7,11 @@ import { ProductCarousel } from "@/components/ui/ProductCarousel";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { InstagramIcon, WhatsAppIcon } from "@/components/ui/SocialIcons";
 import { HAS_ADDRESS, SOCIAL_LINKS, STORE } from "@/lib/constants";
-import { getBestSellers, getCollections, getHomeImages, getNewArrivals } from "@/lib/data";
+import { getBestSellers, getCollections, getHomeImages, getNewArrivals, getProduct } from "@/lib/data";
 import { formatPrice } from "@/lib/format";
 import { DEFAULT_HOME_IMAGES, imageStyle } from "@/lib/site-images";
 import { focusStyle } from "@/lib/image-focus";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 export const revalidate = 3600;
 
@@ -23,22 +24,37 @@ const PROMISES = [
 
 const MARQUEE = ["Or 18 carats", "Depuis 1981", "Paiement à la livraison", "Livraison partout au Maroc", "Kissariat Al Haffari · Casablanca"];
 
+const FEATURED_JONCS_SLUG = "trio-de-joncs-arabesques-ciselees";
+const FEATURED_JONCS_PATH = `/produit/${FEATURED_JONCS_SLUG}`;
+
 export default async function HomePage() {
-  const [bestSellers, newest, collections, photos] = await Promise.all([getBestSellers(10), getNewArrivals(8), getCollections(), getHomeImages()]);
+  const [bestSellers, newest, collections, photos, featuredJoncs] = await Promise.all([
+    getBestSellers(10),
+    getNewArrivals(8),
+    getCollections(),
+    getHomeImages(),
+    isSupabaseConfigured ? getProduct(FEATURED_JONCS_SLUG) : null,
+  ]);
   const whatsapp = SOCIAL_LINKS.find((s) => s.icon === "whatsapp")?.href;
   const instagram = SOCIAL_LINKS.find((s) => s.icon === "instagram")?.href;
   const { hero1: h1, hero2: h2, hero3: h3, hero4: h4, editorial } = photos;
+  const showFeaturedJoncs = h1.url === DEFAULT_HOME_IMAGES.hero1.url;
+  const featuredJoncsLink = isSupabaseConfigured
+    ? featuredJoncs && { label: "Voir le trio de joncs", href: FEATURED_JONCS_PATH }
+    : { label: "Voir le trio de joncs", href: `https://lalamibijouterie.vercel.app${FEATURED_JONCS_PATH}` };
   const signature = bestSellers[0];
   const signatureExtras = signature ? signature.images.slice(1, 3) : [];
   const slides: HeroSlide[] = [
     {
       image: h1,
-      alt: h1.url === DEFAULT_HOME_IMAGES.hero1.url ? "Bracelet en or à pierre verte sur travertin ivoire" : "",
+      alt: showFeaturedJoncs ? "Trois joncs dorés aux arabesques ajourées sur satin champagne" : "",
       eyebrow: "Bijoutier joaillier · depuis 1981",
       title: "L’or, notre",
       script: "héritage",
-      text: "Des bijoux en or 18 carats, choisis avec soin à Casablanca depuis 1981.",
-      cta: { label: "Découvrir la collection", href: "/boutique" },
+      text: showFeaturedJoncs
+        ? "Trois joncs aux arabesques ciselées, à porter ensemble ou séparément."
+        : "Des bijoux en or 18 carats, choisis avec soin à Casablanca depuis 1981.",
+      cta: (showFeaturedJoncs && featuredJoncsLink) || { label: "Découvrir la collection", href: "/boutique" },
     },
     {
       image: h2,
@@ -70,7 +86,7 @@ export default async function HomePage() {
       <HeroSlider slides={slides} />
 
       {/* 2. Bandeau doré défilant */}
-      <div className="overflow-hidden border-y border-sable bg-champagne py-4 text-bordeaux-800" aria-hidden>
+      <div className="overflow-hidden border-y border-sable bg-champagne py-2.5 text-bordeaux-800 md:py-3.5" aria-hidden>
         <div className="flex w-max animate-marquee gap-10 whitespace-nowrap">
           {[...MARQUEE, ...MARQUEE, ...MARQUEE, ...MARQUEE].map((t, i) => (
             <span key={i} className="flex items-center gap-10 font-serif text-[19px] italic tracking-wide">
@@ -80,33 +96,28 @@ export default async function HomePage() {
         </div>
       </div>
 
-      {/* 3. Collections en grandes cartes */}
       {collections.length > 0 && (
-        <section className="bg-ivoire py-20 md:py-28">
-          <div className="container">
-            <Reveal className="mx-auto max-w-2xl text-center">
-              <p className="eyebrow text-or-700">Les collections</p>
-              <h2 className="display mt-4 text-[38px] text-bordeaux-900 md:text-[56px]">L&apos;univers Lalami</h2>
-              <div className="gold-rule mt-6" />
-            </Reveal>
-            <RevealGroup className="scrollbar-none -mx-5 mt-14 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:px-0">
-              {collections.map((c, i) => (
-                <RevealItem key={c.id} className="w-[72vw] shrink-0 snap-start sm:w-[44vw] lg:w-auto">
-                  <Link href={`/collections/${c.slug}`} className={`group relative block overflow-hidden rounded-[1.75rem] bg-bordeaux-900 ${i % 2 ? "lg:mt-12" : ""}`}>
-                    <span className="relative block aspect-[3/4]">
-                      {c.image_url && <Image src={c.image_url} alt="" fill sizes="(min-width:1024px) 19vw, 72vw" className="object-cover transition-transform duration-[1.2s] ease-luxe group-hover:scale-110" style={focusStyle(c.image_url)} />}
-                      <span className="absolute inset-0 bg-gradient-to-t from-bordeaux-950/85 via-bordeaux-950/10 to-transparent" />
-                    </span>
-                    <span className="absolute inset-x-0 bottom-0 p-5 text-white">
-                      <span className="block font-serif text-[26px] leading-tight">{c.name}</span>
-                      <span className="mt-2 inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.18em] text-or-300">
-                        Découvrir <ArrowRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-1" />
-                      </span>
-                    </span>
-                  </Link>
-                </RevealItem>
+        <section className="bg-ivoire py-8 md:py-14" aria-labelledby="home-collections">
+          <div className="container px-4 md:px-8 xl:px-12">
+            <div className="mb-4 flex flex-wrap items-end justify-between gap-x-4 gap-y-1 md:mb-6">
+              <h2 id="home-collections" className="display text-[34px] text-bordeaux-900 md:text-[46px]">Les collections</h2>
+              <Link href="/collections" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-or-800 hover:underline">
+                Tout voir <ArrowUpRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
+              {collections.map((c) => (
+                <Link key={c.id} href={`/collections/${c.slug}`} className="group min-w-0 overflow-hidden rounded-xl border border-sable bg-white lg:rounded-2xl">
+                  <span className="relative block aspect-[4/3] overflow-hidden bg-champagne">
+                    {c.image_url && <Image src={c.image_url} alt="" fill sizes="(min-width: 1440px) 255px, (min-width: 1024px) 20vw, (min-width: 640px) 33vw, 46vw" className="object-cover transition-transform duration-500 ease-luxe group-hover:scale-105" style={focusStyle(c.image_url)} />}
+                  </span>
+                  <span className="flex min-h-12 items-center justify-between gap-1.5 px-2.5 py-2 text-bordeaux-900 sm:px-3">
+                    <span className="font-serif text-[17px] font-semibold leading-tight md:text-[20px]">{c.name}</span>
+                    <ArrowUpRight className="size-4 shrink-0 text-or-800" aria-hidden="true" />
+                  </span>
+                </Link>
               ))}
-            </RevealGroup>
+            </div>
           </div>
         </section>
       )}
@@ -154,21 +165,21 @@ export default async function HomePage() {
 
       {/* 5. Nouveautés */}
       {newest.length > 0 && (
-        <section className="border-t border-sable bg-white py-20 md:py-28">
+        <section className="border-t border-sable bg-white py-10 md:py-20">
           <div className="container">
             <div className="flex flex-col items-center gap-5 text-center">
               <p className="eyebrow text-or-700">Nouveautés</p>
               <h2 className="display text-[38px] text-bordeaux-900 md:text-[54px]">Fraîchement arrivées</h2>
               <div className="gold-rule" />
             </div>
-            <RevealGroup className="mt-14 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
+            <RevealGroup className="mt-6 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 md:mt-10 md:gap-x-6 md:gap-y-10 lg:grid-cols-4">
               {newest.map((p, i) => (
                 <RevealItem key={p.id}>
-                  <ProductCard product={p} priority={i < 4} sizes="(min-width:1024px) 24vw, (min-width:768px) 33vw, 50vw" />
+                  <ProductCard product={p} priority={i < 4} sizes="(min-width:1024px) 24vw, (min-width:640px) 33vw, 46vw" />
                 </RevealItem>
               ))}
             </RevealGroup>
-            <div className="mt-14 text-center">
+            <div className="mt-6 text-center md:mt-10">
               <Link href="/boutique?tri=nouveautes" className="btn-outline px-9">
                 Toutes les nouveautés <ArrowRight className="h-4 w-4" />
               </Link>
@@ -195,7 +206,7 @@ export default async function HomePage() {
             </Reveal>
             <Reveal delay={0.1} className="lg:col-span-7">
               <div className="grid grid-cols-5 gap-4">
-                <Link href={`/produit/${signature.slug}`} className={`group relative aspect-[3/4] ${signatureExtras.length ? "col-span-3" : "col-span-5 sm:col-span-3 sm:col-start-2"} overflow-hidden rounded-[1.75rem] ring-1 ring-sable`}>
+                <Link href={`/produit/${signature.slug}`} className={`group relative aspect-square md:aspect-[3/4] ${signatureExtras.length ? "col-span-3" : "col-span-5 sm:col-span-3 sm:col-start-2"} overflow-hidden rounded-[1.75rem] ring-1 ring-sable`}>
                   <Image src={signature.images[0]} alt={signature.name} fill sizes="(min-width:1024px) 34vw, 60vw" className="object-cover transition-transform duration-[1.2s] ease-luxe group-hover:scale-105" style={focusStyle(signature.images[0])} />
                 </Link>
                 {signatureExtras.length > 0 && (
@@ -215,13 +226,13 @@ export default async function HomePage() {
 
       {/* 7. Les plus vendus */}
       {bestSellers.length > 1 && (
-        <section className="container py-20 md:py-28">
-          <div className="flex flex-col items-center gap-5 text-center">
+        <section className="container py-10 md:py-20">
+          <div className="flex flex-col items-center gap-3 text-center md:gap-5">
             <p className="eyebrow text-or-700">Les plus demandés</p>
             <h2 className="display text-[38px] text-bordeaux-900 md:text-[54px]">Les préférés de nos clientes</h2>
             <div className="gold-rule" />
           </div>
-          <Reveal className="mt-14">
+          <Reveal className="mt-6 md:mt-10">
             <ProductCarousel products={bestSellers} label="Les plus vendus" />
           </Reveal>
         </section>
