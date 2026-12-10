@@ -79,9 +79,22 @@ async function fetchCollections(): Promise<Collection[]> {
 
 async function fetchCollection(slug: string): Promise<Collection | null> {
   if (!isSupabaseConfigured) return demoCollections.find((c) => c.slug === slug) ?? null;
-  const { data } = await createPublicClient().from("collections").select("*").eq("slug", slug).maybeSingle();
-  return (data as Collection) ?? null;
+  const supabase = createPublicClient();
+  const { data } = await supabase.from("collections").select("*").eq("slug", slug).maybeSingle();
+  if (!data) return null;
+  const collection = data as Collection;
+  return { ...collection, banner_url: (await fetchCollectionBanners())[collection.id] ?? null };
 }
+
+/** Bandeaux paysage des pages de collections : { [id de la collection]: url } (Admin → Collections). */
+export async function fetchCollectionBanners(): Promise<Record<string, string>> {
+  if (!isSupabaseConfigured) return {};
+  const { data } = await createPublicClient().from("site_settings").select("value").eq("key", COLLECTION_BANNERS_KEY).maybeSingle();
+  const value = (data?.value ?? {}) as Record<string, unknown>;
+  return Object.fromEntries(Object.entries(value).filter(([, v]) => typeof v === "string" && v.startsWith("https://"))) as Record<string, string>;
+}
+
+export const COLLECTION_BANNERS_KEY = "collection_banners";
 
 async function fetchProducts(query: ProductQuery = {}): Promise<Product[]> {
   const { category, collectionId, q, sort, featured, isNew, maxPrice, limit, excludeId } = query;

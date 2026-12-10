@@ -46,5 +46,10 @@ export const PRODUCT_FRAMES: Frame[] = [
 export const COLLECTION_FRAMES: Frame[] = [
   { label: "Carte accueil", w: 225, h: 300 },
   { label: "Page Collections", w: 320, h: 240 },
-  { label: "Bandeau de la collection", w: 480, h: 180 },
+];
+
+/** Bandeau en haut de la page d'une collection (image paysage dédiée) */
+export const COLLECTION_BANNER_FRAMES: Frame[] = [
+  { label: "Bandeau ordinateur", w: 520, h: 190 },
+  { label: "Bandeau téléphone", w: 240, h: 240 },
 ];

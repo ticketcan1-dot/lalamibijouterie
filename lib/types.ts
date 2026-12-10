@@ -9,6 +9,8 @@ export type Collection = {
   /** Choix de taille (5 à 10, facultatif) proposé pour les produits de la collection */
   requires_size?: boolean;
   created_at?: string;
+  /** Image paysage du bandeau de la page de la collection (sinon : image_url) */
+  banner_url?: string | null;
 };
 
 export type Product = {

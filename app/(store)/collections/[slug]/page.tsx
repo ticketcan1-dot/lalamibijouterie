@@ -28,12 +28,13 @@ export default async function CollectionPage({ params, searchParams }: { params:
   const collection = await getCollection(slug);
   if (!collection) notFound();
   const products = await getProducts({ collectionId: collection.id, sort: tri });
+  const banner = collection.banner_url || collection.image_url;
 
   return (
     <>
       <section className="relative flex h-[50svh] min-h-[370px] md:min-h-[420px] items-end overflow-hidden bg-bordeaux-950 md:h-[68vh]">
-        {collection.image_url && (
-          <Image src={collection.image_url} alt="" fill priority sizes="100vw" className={focusStyle(collection.image_url) ? "object-cover opacity-80" : "animate-ken-burns object-cover opacity-80"} style={focusStyle(collection.image_url)} />
+        {banner && (
+          <Image src={banner} alt="" fill priority sizes="100vw" className={focusStyle(banner) ? "object-cover opacity-80" : "animate-ken-burns object-cover opacity-80"} style={focusStyle(banner)} />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-bordeaux-950/90 via-bordeaux-950/30 to-bordeaux-950/10" />
         <div className="container relative pb-10 md:pb-20">

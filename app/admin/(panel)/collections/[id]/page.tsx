@@ -16,6 +16,8 @@ export default async function EditCollectionPage({ params }: { params: Promise<{
   const { data } = await supabase.from("collections").select("*").eq("id", id).maybeSingle();
   if (!data) notFound();
   const collection = data as Collection;
+  const { data: banners } = await supabase.from("site_settings").select("value").eq("key", "collection_banners").maybeSingle();
+  const banner = ((banners?.value ?? {}) as Record<string, string>)[collection.id] ?? null;
 
   return (
     <>
@@ -28,7 +30,7 @@ export default async function EditCollectionPage({ params }: { params: Promise<{
         </Link>
         <DeleteButton action={deleteCollection.bind(null, collection.id)} label="Supprimer" redirectTo="/admin/collections" />
       </PageHeader>
-      <CollectionForm collection={collection} />
+      <CollectionForm collection={collection} banner={banner} />
     </>
   );
 }

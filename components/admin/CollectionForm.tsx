@@ -6,12 +6,12 @@ import { useActionState, useState } from "react";
 import { saveCollection } from "@/app/admin/actions";
 import { slugify } from "@/lib/format";
 import type { Collection } from "@/lib/types";
-import { COLLECTION_FRAMES } from "@/lib/image-focus";
+import { COLLECTION_BANNER_FRAMES, COLLECTION_FRAMES } from "@/lib/image-focus";
 import { ImageUploader } from "./ImageUploader";
 import { Toggle } from "./ProductForm";
 import { Card } from "./ui";
 
-export function CollectionForm({ collection }: { collection?: Collection }) {
+export function CollectionForm({ collection, banner }: { collection?: Collection; banner?: string | null }) {
   const [state, action, pending] = useActionState(saveCollection, null);
   const [slug, setSlug] = useState(collection?.slug ?? "");
   const [touched, setTouched] = useState(Boolean(collection));
@@ -65,7 +65,14 @@ export function CollectionForm({ collection }: { collection?: Collection }) {
         </Card>
         <Card title="Visuel de la collection">
           <ImageUploader name="image_url" initial={collection?.image_url ? [collection.image_url] : []} multiple={false} folder="collections" format="single" frames={COLLECTION_FRAMES} />
-          <p className="mt-3 text-[12px] text-taupe">Image utilisée en bannière et sur l&apos;accueil. Format paysage ou portrait, haute résolution.</p>
+          <p className="mt-3 text-[12px] text-taupe">Image des cartes de collection (accueil et page Collections). Format portrait conseillé.</p>
+        </Card>
+        <Card title="Bandeau de la page de la collection">
+          <ImageUploader name="banner_url" initial={banner ? [banner] : []} multiple={false} folder="collections" format="single" frames={COLLECTION_BANNER_FRAMES} />
+          <p className="mt-3 text-[12px] text-taupe">
+            Grande image en haut de la page de la collection. Utilisez une photo <strong>paysage (horizontale)</strong>, haute résolution. Sans bandeau, l&apos;image de la collection
+            ci-dessus est utilisée.
+          </p>
         </Card>
       </div>
 

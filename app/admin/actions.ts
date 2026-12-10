@@ -147,11 +147,23 @@ export async function saveCollection(_: ActionState, fd: FormData): Promise<Acti
     requires_size: fd.get("requires_size") === "on",
   };
 
-  const { error } = id ? await supabase.from("collections").update(payload).eq("id", id) : await supabase.from("collections").insert(payload);
+  const saved = id
+    ? await supabase.from("collections").update(payload).eq("id", id).select("id").single()
+    : await supabase.from("collections").insert(payload).select("id").single();
+  const { error } = saved;
   if (error) {
     if (error.code === "23505") return { ok: false, message: "Ce lien (slug) est déjà utilisé.", fieldErrors: { slug: "Choisissez un autre lien." } };
     return { ok: false, message: error.message };
   }
+
+  // Bandeau paysage de la page de la collection (site_settings → collection_banners)
+  const bannerUrl = str(fd, "banner_url");
+  const { data: current } = await supabase.from("site_settings").select("value").eq("key", "collection_banners").maybeSingle();
+  const banners = { ...((current?.value ?? {}) as Record<string, string>) };
+  if (bannerUrl.startsWith("https://")) banners[saved.data.id] = bannerUrl;
+  else delete banners[saved.data.id];
+  const { error: bannerError } = await supabase.from("site_settings").upsert({ key: "collection_banners", value: banners, updated_at: new Date().toISOString() });
+  if (bannerError) return { ok: false, message: `Collection enregistrée, mais le bandeau n'a pas pu l'être : ${bannerError.message}` };
   refreshStore();
   revalidatePath("/admin/collections");
   redirect("/admin/collections?ok=1");
