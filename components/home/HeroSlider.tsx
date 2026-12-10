@@ -22,9 +22,9 @@ const DURATION = 6500;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
- * Ouverture de l'accueil : diaporama plein écran qui change tout seul (fondu + léger zoom).
- * Barres de progression cliquables, flèches sur ordinateur, glisser du doigt sur téléphone,
- * pause au survol. Photos modifiables dans Admin → Photos du site.
+ * Ouverture de l'accueil, fond ivoire : texte à gauche, photo en arche à droite qui change toute seule
+ * (fondu + léger zoom). Barres de progression cliquables, flèches, glisser du doigt, pause au survol.
+ * Photos modifiables dans Admin → Photos du site.
  */
 export function HeroSlider({ slides, badges }: { slides: HeroSlide[]; badges: string[] }) {
   const [index, setIndex] = useState(0);
@@ -36,8 +36,7 @@ export function HeroSlider({ slides, badges }: { slides: HeroSlide[]; badges: st
   const go = useCallback((i: number) => setIndex(((i % count) + count) % count), [count]);
 
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(mq.matches);
+    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, []);
 
   // Défilement automatique (désactivé si l'utilisateur limite les animations)
@@ -51,122 +50,115 @@ export function HeroSlider({ slides, badges }: { slides: HeroSlide[]; badges: st
 
   return (
     <section
-      className="relative isolate -mt-px h-[calc(100svh-136px)] min-h-[560px] overflow-hidden bg-bordeaux-950 text-white md:min-h-[640px] lg:h-[calc(100svh-121px)]"
+      className="relative isolate overflow-hidden bg-ivoire"
       aria-roledescription="carrousel"
       aria-label="Lalami Haute Joaillerie"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
-      onTouchEnd={(e) => {
-        if (touch.current === null) return;
-        const dx = e.changedTouches[0].clientX - touch.current;
-        if (Math.abs(dx) > 45) go(index + (dx < 0 ? 1 : -1));
-        touch.current = null;
-      }}
     >
-      {/* Photos (toutes chargées, une seule visible) */}
-      {slides.map((s, i) => (
+      {/* Halo doré discret derrière la photo */}
+      <div className="pointer-events-none absolute -right-32 top-10 h-[520px] w-[520px] rounded-full bg-or-200/40 blur-3xl" aria-hidden />
+
+      <div className="container relative grid items-center gap-10 pb-16 pt-8 md:pb-20 md:pt-14 lg:grid-cols-12 lg:gap-12 lg:pb-16 lg:pt-10">
+        {/* Photo en arche (en premier sur téléphone) */}
         <div
-          key={s.image.url + i}
-          className={`absolute inset-0 transition-opacity duration-[1400ms] ease-luxe ${i === index ? "opacity-100" : "opacity-0"}`}
-          aria-hidden={i !== index}
+          className="relative order-2 mx-auto w-full max-w-[330px] sm:max-w-[400px] lg:col-span-6 lg:ml-auto lg:mr-4 lg:max-w-[min(500px,calc((100svh-230px)*0.8))]"
+          onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
+          onTouchEnd={(e) => {
+            if (touch.current === null) return;
+            const dx = e.changedTouches[0].clientX - touch.current;
+            if (Math.abs(dx) > 45) go(index + (dx < 0 ? 1 : -1));
+            touch.current = null;
+          }}
         >
-          <div className={`absolute inset-0 ${i === index && !reduced ? "animate-ken-burns" : ""}`} key={i === index ? `on-${index}` : "off"}>
-            <Image src={s.image.url} alt={s.alt} fill priority={i === 0} sizes="100vw" className="object-cover" style={imageStyle(s.image)} />
+          <div className="absolute -inset-3 rounded-t-full border border-or-400/40 md:-inset-4" aria-hidden />
+          <div className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-champagne shadow-[0_30px_80px_-30px_rgba(46,33,23,0.45)]">
+            {slides.map((s, i) => (
+              <div key={s.image.url + i} className={`absolute inset-0 transition-opacity duration-[1400ms] ease-luxe ${i === index ? "opacity-100" : "opacity-0"}`} aria-hidden={i !== index}>
+                <div className={`absolute inset-0 ${i === index && !reduced ? "animate-ken-burns" : ""}`} key={i === index ? `on-${index}` : "off"}>
+                  <Image src={s.image.url} alt={s.alt} fill priority={i === 0} sizes="(min-width:1024px) 46vw, 92vw" className="object-cover" style={imageStyle(s.image)} />
+                </div>
+              </div>
+            ))}
+          </div>
+          {/* Médaillon « Depuis 1981 » */}
+          <div className="absolute -left-2 bottom-10 flex h-24 w-24 flex-col items-center justify-center rounded-full border border-or-300 bg-white text-center shadow-xl md:h-28 md:w-28 lg:left-0">
+            <span className="text-[9px] uppercase tracking-[0.22em] text-taupe">Depuis</span>
+            <span className="font-serif text-[30px] leading-none text-bordeaux-900 md:text-[34px]">1981</span>
           </div>
         </div>
-      ))}
 
-      {/* Voiles pour la lisibilité : par le bas sur téléphone, par la gauche sur ordinateur */}
-      <div className="absolute inset-0 bg-gradient-to-t from-bordeaux-950 via-bordeaux-950/50 to-bordeaux-950/5 lg:bg-gradient-to-r lg:from-bordeaux-950/95 lg:via-bordeaux-950/45 lg:to-transparent" />
-      <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-bordeaux-950/40 to-transparent" />
-      <div className="pointer-events-none absolute inset-3 rounded-[1.75rem] border border-or-300/20 md:inset-6 md:rounded-[2rem]" aria-hidden />
-
-      {/* Texte */}
-      <div className="container relative flex h-full flex-col justify-end pb-24 md:pb-28 lg:justify-center lg:pb-0">
-        <div className="max-w-xl md:pl-6 lg:pl-12" aria-live="polite">
+        {/* Texte */}
+        <div className="order-1 lg:col-span-6" aria-live="polite">
           <AnimatePresence mode="wait">
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.7, ease: EASE }}
-            >
-              <p className="eyebrow flex items-center gap-3 text-or-300">
-                <span className="h-px w-8 bg-or-300/70 md:w-10" /> {slide.eyebrow}
+            <motion.div key={index} initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.7, ease: EASE }}>
+              <p className="eyebrow flex items-center gap-3 text-or-700">
+                <span className="h-px w-8 bg-or-500 md:w-10" /> {slide.eyebrow}
               </p>
-              <h1 className="display mt-5 text-[46px] leading-[0.98] sm:text-[60px] lg:mt-6 lg:text-[84px]">
+              <h1 className="display mt-5 text-[46px] leading-[0.98] text-bordeaux-900 sm:text-[60px] lg:mt-6 lg:text-[78px]">
                 {slide.title}
                 <br />
-                <span className="font-script text-[1.05em] font-normal text-or-300">{slide.script}</span>
+                <span className="font-script text-[1.05em] font-normal text-or-600">{slide.script}</span>
               </h1>
-              <p className="mt-5 max-w-md text-[15px] leading-relaxed text-white/80 md:mt-7 md:text-[17px]">{slide.text}</p>
+              <p className="mt-5 max-w-md text-[15px] leading-relaxed text-taupe md:mt-7 md:text-[17px]">{slide.text}</p>
               <div className="mt-8 flex flex-wrap gap-3 md:mt-10">
-                <Link href={slide.cta.href} className="btn-gold px-7 md:px-8">
+                <Link href={slide.cta.href} className="btn-primary px-7 md:px-8">
                   {slide.cta.label} <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link href="/boutique" className="btn-outline max-sm:hidden">
+                  Tous les bijoux
                 </Link>
               </div>
             </motion.div>
           </AnimatePresence>
 
-          <ul className="mt-10 hidden flex-wrap gap-2 lg:flex">
+          <ul className="mt-9 hidden flex-wrap gap-2 sm:flex">
             {badges.map((b) => (
-              <li key={b} className="rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-[12px] font-medium text-white/80 backdrop-blur">
+              <li key={b} className="rounded-full border border-sable bg-white px-4 py-2 text-[12px] font-medium text-bordeaux-800">
                 {b}
               </li>
             ))}
           </ul>
+
+          {/* Commandes */}
+          {count > 1 && (
+            <div className="mt-8 flex items-center gap-5 sm:mt-10">
+              <div className="flex flex-1 items-center gap-2.5 sm:max-w-xs" role="tablist" aria-label="Choisir une photo">
+                {slides.map((s, i) => (
+                  <button key={i} type="button" role="tab" aria-selected={i === index} aria-label={`Photo ${i + 1} : ${s.eyebrow}`} onClick={() => go(i)} className="relative h-6 flex-1 cursor-pointer">
+                    <span className="absolute inset-x-0 top-1/2 h-[2px] -translate-y-1/2 overflow-hidden rounded-full bg-bordeaux-200">
+                      <span
+                        key={i === index ? `fill-${index}-${paused}` : "idle"}
+                        className="absolute inset-y-0 left-0 rounded-full bg-or-500"
+                        style={
+                          i < index
+                            ? { width: "100%" }
+                            : i === index
+                              ? reduced || paused
+                                ? { width: "100%" }
+                                : { width: "100%", animation: `hero-progress ${DURATION}ms linear both` }
+                              : { width: 0 }
+                        }
+                      />
+                    </span>
+                  </button>
+                ))}
+              </div>
+              <span className="font-serif text-[15px] tabular-nums text-bordeaux-800">
+                {String(index + 1).padStart(2, "0")} <span className="text-taupe/60">/ {String(count).padStart(2, "0")}</span>
+              </span>
+              <div className="ml-auto flex gap-2">
+                <button type="button" onClick={() => go(index - 1)} aria-label="Photo précédente" className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-bordeaux-900/20 text-bordeaux-900 transition-colors hover:bg-bordeaux-900 hover:text-white">
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button type="button" onClick={() => go(index + 1)} aria-label="Photo suivante" className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-bordeaux-900/20 text-bordeaux-900 transition-colors hover:bg-bordeaux-900 hover:text-white">
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </div>
-
-      {/* Commandes : barres de progression + flèches */}
-      {count > 1 && (
-        <div className="absolute inset-x-0 bottom-8 md:bottom-12">
-          <div className="container flex items-center gap-5 md:pl-12 lg:pl-[4.5rem]">
-            <div className="flex flex-1 items-center gap-2.5 sm:max-w-xs" role="tablist" aria-label="Choisir une photo">
-              {slides.map((s, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  role="tab"
-                  aria-selected={i === index}
-                  aria-label={`Photo ${i + 1} : ${s.eyebrow}`}
-                  onClick={() => go(i)}
-                  className="group relative h-6 flex-1 cursor-pointer"
-                >
-                  <span className="absolute inset-x-0 top-1/2 h-[2px] -translate-y-1/2 overflow-hidden rounded-full bg-white/25">
-                    <span
-                      key={i === index ? `fill-${index}-${paused}` : "idle"}
-                      className="absolute inset-y-0 left-0 rounded-full bg-or-300"
-                      style={
-                        i < index
-                          ? { width: "100%" }
-                          : i === index
-                            ? reduced || paused
-                              ? { width: "100%" }
-                              : { width: "100%", animation: `hero-progress ${DURATION}ms linear both` }
-                            : { width: 0 }
-                      }
-                    />
-                  </span>
-                </button>
-              ))}
-            </div>
-            <span className="font-serif text-[15px] tabular-nums text-white/70">
-              {String(index + 1).padStart(2, "0")} <span className="text-white/35">/ {String(count).padStart(2, "0")}</span>
-            </span>
-            <div className="ml-auto hidden gap-2 md:flex">
-              <button type="button" onClick={() => go(index - 1)} aria-label="Photo précédente" className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:bg-white hover:text-bordeaux-900">
-                <ChevronLeft className="h-5 w-5" />
-              </button>
-              <button type="button" onClick={() => go(index + 1)} aria-label="Photo suivante" className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:bg-white hover:text-bordeaux-900">
-                <ChevronRight className="h-5 w-5" />
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

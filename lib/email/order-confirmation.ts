@@ -29,13 +29,13 @@ export function orderConfirmationEmail(order: OrderSummary, siteUrl: string) {
     .map(
       (i) => `
             <tr>
-              <td style="padding:12px 0;border-bottom:1px solid #EADFCB;width:64px;">
+              <td style="padding:12px 0;border-bottom:1px solid #E6D9C5;width:64px;">
                 ${i.product_image ? `<img src="${esc(i.product_image)}" width="56" height="56" alt="" style="display:block;width:56px;height:56px;object-fit:cover;background:#F6F6F4;" />` : ""}
               </td>
-              <td style="padding:12px 12px;border-bottom:1px solid #EADFCB;${SANS}font-size:14px;color:#141414;">
+              <td style="padding:12px 12px;border-bottom:1px solid #E6D9C5;${SANS}font-size:14px;color:#141414;">
                 ${esc(i.product_name)}<br /><span style="font-size:12px;color:#6B6862;">Quantité : ${i.quantity}${i.size ? ` · Taille : ${esc(i.size)}` : ""}</span>
               </td>
-              <td align="right" style="padding:12px 0;border-bottom:1px solid #EADFCB;${SANS}font-size:14px;color:#141414;white-space:nowrap;">
+              <td align="right" style="padding:12px 0;border-bottom:1px solid #E6D9C5;${SANS}font-size:14px;color:#141414;white-space:nowrap;">
                 ${esc(formatPrice(i.line_total))}
               </td>
             </tr>`
@@ -51,8 +51,8 @@ export function orderConfirmationEmail(order: OrderSummary, siteUrl: string) {
         <td align="center" style="padding:40px 16px;">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background-color:#FFFFFF;">
             <tr>
-              <td align="center" style="background-color:#121A2B;padding:36px 24px 30px;">
-                <div style="${SERIF}font-size:30px;letter-spacing:4px;color:#FDFBF6;">LALAMI</div>
+              <td align="center" style="background-color:#2E2117;padding:36px 24px 30px;">
+                <div style="${SERIF}font-size:30px;letter-spacing:4px;color:#FBF7F0;">LALAMI</div>
                 <div style="${SANS}font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#D7AC5A;margin-top:8px;">Or 18 carats depuis 1981</div>
               </td>
             </tr>
@@ -60,7 +60,7 @@ export function orderConfirmationEmail(order: OrderSummary, siteUrl: string) {
             <tr>
               <td align="center" style="padding:44px 36px 8px;">
                 <div style="${SANS}font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#7D5431;">Commande ${esc(order.order_number)}</div>
-                <h1 style="margin:14px 0 0;${SERIF}font-weight:normal;font-size:28px;line-height:1.3;color:#121A2B;">Merci, ${firstName}</h1>
+                <h1 style="margin:14px 0 0;${SERIF}font-weight:normal;font-size:28px;line-height:1.3;color:#2E2117;">Merci, ${firstName}</h1>
                 <p style="margin:18px 0 0;${SANS}font-size:15px;line-height:1.6;color:#6B6862;">
                   Nous avons bien reçu votre commande du ${esc(formatDate(order.created_at))}.
                 </p>
@@ -68,9 +68,9 @@ export function orderConfirmationEmail(order: OrderSummary, siteUrl: string) {
             </tr>
             <tr>
               <td style="padding:24px 36px 8px;">
-                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FDFBF6;border-left:3px solid #C0913F;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FBF7F0;border-left:3px solid #C0913F;">
                   <tr>
-                    <td style="padding:18px 20px;${SANS}font-size:14px;line-height:1.6;color:#121A2B;">
+                    <td style="padding:18px 20px;${SANS}font-size:14px;line-height:1.6;color:#2E2117;">
                       Un membre de notre équipe va prendre contact avec vous dans les plus brefs délais pour valider votre commande avec vous.
                     </td>
                   </tr>
@@ -79,7 +79,7 @@ export function orderConfirmationEmail(order: OrderSummary, siteUrl: string) {
             </tr>
             <tr>
               <td style="padding:24px 36px 0;">
-                <div style="${SERIF}font-size:20px;color:#121A2B;margin-bottom:4px;">Récapitulatif</div>
+                <div style="${SERIF}font-size:20px;color:#2E2117;margin-bottom:4px;">Récapitulatif</div>
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${rows}
                   <tr>
                     <td colspan="2" style="padding:10px 0 0;${SANS}font-size:13px;color:#6B6862;">Livraison</td>
@@ -87,7 +87,7 @@ export function orderConfirmationEmail(order: OrderSummary, siteUrl: string) {
                   </tr>
                   <tr>
                     <td colspan="2" style="padding:10px 0 0;${SANS}font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#141414;">Total à régler à la livraison</td>
-                    <td align="right" style="padding:10px 0 0;${SERIF}font-size:22px;color:#121A2B;white-space:nowrap;">${esc(formatPrice(order.total))}</td>
+                    <td align="right" style="padding:10px 0 0;${SERIF}font-size:22px;color:#2E2117;white-space:nowrap;">${esc(formatPrice(order.total))}</td>
                   </tr>
                 </table>
               </td>
@@ -102,12 +102,12 @@ export function orderConfirmationEmail(order: OrderSummary, siteUrl: string) {
             </tr>
             <tr>
               <td align="center" style="padding:28px 36px 40px;">
-                <p style="margin:0 0 22px;${SERIF}font-size:20px;font-style:italic;color:#121A2B;">Merci d'avoir choisi Lalami Haute Joaillerie.</p>
-                <a href="${esc(siteUrl)}/commande/${esc(order.id)}" style="display:inline-block;background-color:#121A2B;color:#FDFBF6;${SANS}font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;padding:14px 28px;">Voir ma commande</a>
+                <p style="margin:0 0 22px;${SERIF}font-size:20px;font-style:italic;color:#2E2117;">Merci d'avoir choisi Lalami Haute Joaillerie.</p>
+                <a href="${esc(siteUrl)}/commande/${esc(order.id)}" style="display:inline-block;background-color:#2E2117;color:#FBF7F0;${SANS}font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;padding:14px 28px;">Voir ma commande</a>
               </td>
             </tr>
             <tr>
-              <td align="center" style="background-color:#FDFBF6;border-top:1px solid #EADFCB;padding:22px 24px;">
+              <td align="center" style="background-color:#FBF7F0;border-top:1px solid #E6D9C5;padding:22px 24px;">
                 <p style="margin:0;${SANS}font-size:12px;line-height:1.7;color:#6B6862;">
                   ${STORE.phone ? `Une question ? Appelez-nous : <a href="${esc(STORE.phoneHref)}" style="color:#3E3C38;">${esc(STORE.phone)}</a><br />` : ""}
                   ${esc(STORE.storeName)}${STORE.addressLine1 ? ` · ${esc(STORE.addressLine1)}, ${esc(STORE.addressLine2)}` : ""}

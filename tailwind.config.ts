@@ -1,7 +1,7 @@
 import type { Config } from "tailwindcss";
 
-// Palette Lalami : bleu nuit profond + or du logo, ivoire chaud. Les noms (bordeaux, or…) sont conservés
-// pour ne pas toucher aux composants : « bordeaux » = bleu nuit.
+// Palette Lalami : ivoire, champagne et or du logo, textes brun chaud. Les noms (bordeaux, or…) sont conservés
+// pour ne pas toucher aux composants : « bordeaux » = brun chaud.
 const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}"],
   theme: {
@@ -12,19 +12,19 @@ const config: Config = {
     },
     extend: {
       colors: {
-        // « bordeaux » = bleu nuit (textes, fonds sombres, boutons)
+        // « bordeaux » = brun chaud (textes, boutons, pied de page)
         bordeaux: {
-          50: "#F3F5F9",
-          100: "#E6EAF1",
-          200: "#CBD2DF",
-          300: "#A3AEC3",
-          400: "#73819C",
-          500: "#4B5874",
-          600: "#343F58",
-          700: "#252F47",
-          800: "#1A2338",
-          900: "#121A2B",
-          950: "#0B1120",
+          50: "#FAF6F1",
+          100: "#F2EAE0",
+          200: "#E3D4C2",
+          300: "#CBB59C",
+          400: "#A98E72",
+          500: "#85694F",
+          600: "#66503B",
+          700: "#4E3C2C",
+          800: "#3A2A1E",
+          900: "#2E2117",
+          950: "#1F160F",
         },
         // « or » = or du logo Lalami
         or: {
@@ -39,11 +39,11 @@ const config: Config = {
           800: "#654A21",
           900: "#44321A",
         },
-        ivoire: "#FDFBF6",
-        champagne: "#F7F1E6",
-        sable: "#EADFCB",
-        encre: "#121A2B",
-        taupe: "#6B6558",
+        ivoire: "#FBF7F0",
+        champagne: "#F1E7D8",
+        sable: "#E6D9C5",
+        encre: "#2E2117",
+        taupe: "#7A6A5A",
       },
       fontFamily: {
         serif: ["var(--font-serif)", "Georgia", "serif"],

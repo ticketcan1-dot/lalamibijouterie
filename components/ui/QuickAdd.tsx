@@ -35,7 +35,7 @@ function flyToCart(from: HTMLElement, imageUrl: string | null, onArrive: () => v
     borderRadius: "9999px",
     zIndex: "100",
     pointerEvents: "none",
-    backgroundColor: "#121A2B",
+    backgroundColor: "#2E2117",
     backgroundImage: imageUrl ? `url("${imageUrl}${imageUrl.includes("?") ? "&" : "?"}w=128")` : "none",
     backgroundSize: "cover",
     backgroundPosition: "center",

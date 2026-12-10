@@ -46,11 +46,11 @@ export default async function HomePage() {
       <HeroSlider slides={slides} badges={["Or 18 carats", "Depuis 1981", "Paiement à la livraison", "Livraison partout au Maroc"]} />
 
       {/* 2. Bandeau doré défilant */}
-      <div className="overflow-hidden border-y border-or-500/30 bg-bordeaux-900 py-4 text-or-200" aria-hidden>
+      <div className="overflow-hidden border-y border-sable bg-champagne py-4 text-bordeaux-800" aria-hidden>
         <div className="flex w-max animate-marquee gap-10 whitespace-nowrap">
           {[...MARQUEE, ...MARQUEE, ...MARQUEE, ...MARQUEE].map((t, i) => (
             <span key={i} className="flex items-center gap-10 font-serif text-[19px] italic tracking-wide">
-              {t} <span className="text-[12px] not-italic text-or-400">✦</span>
+              {t} <span className="text-[12px] not-italic text-or-600">✦</span>
             </span>
           ))}
         </div>
@@ -98,8 +98,8 @@ export default async function HomePage() {
               <Image src={h4.url} alt="" fill sizes="220px" className="object-cover" style={imageStyle(h4)} />
             </div>
           </div>
-          <div className="absolute -right-3 top-10 flex h-28 w-28 flex-col items-center justify-center rounded-full bg-bordeaux-950 text-center text-or-200 shadow-xl md:h-32 md:w-32">
-            <span className="text-[10px] uppercase tracking-[0.22em] text-or-300/80">Depuis</span>
+          <div className="absolute -right-3 top-10 flex h-28 w-28 flex-col items-center justify-center rounded-full border border-or-300 bg-white text-center text-bordeaux-900 shadow-xl md:h-32 md:w-32">
+            <span className="text-[10px] uppercase tracking-[0.22em] text-taupe">Depuis</span>
             <span className="font-serif text-[34px] leading-none md:text-[38px]">1981</span>
           </div>
         </Reveal>
@@ -155,29 +155,29 @@ export default async function HomePage() {
 
       {/* 6. Pièce signature (1re meilleure vente) */}
       {signature && (
-        <section className="relative overflow-hidden bg-bordeaux-950 text-white">
-          <div className="pointer-events-none absolute -left-40 top-1/2 h-[520px] w-[520px] -translate-y-1/2 rounded-full bg-or-500/10 blur-3xl" aria-hidden />
+        <section className="relative overflow-hidden bg-champagne">
+          <div className="pointer-events-none absolute -left-40 top-1/2 h-[520px] w-[520px] -translate-y-1/2 rounded-full bg-or-200/50 blur-3xl" aria-hidden />
           <div className="container relative grid items-center gap-12 py-20 md:py-28 lg:grid-cols-12">
             <Reveal className="lg:col-span-5">
-              <p className="eyebrow text-or-300">Pièce signature</p>
-              <h2 className="display mt-4 text-[40px] md:text-[58px]">{signature.name}</h2>
-              {signature.description && <p className="mt-6 max-w-md text-[16px] leading-relaxed text-white/70">{signature.description}</p>}
-              <p className="mt-8 font-serif text-[32px] text-or-200">{formatPrice(signature.price)}</p>
+              <p className="eyebrow text-or-700">Pièce signature</p>
+              <h2 className="display mt-4 text-[40px] text-bordeaux-900 md:text-[58px]">{signature.name}</h2>
+              {signature.description && <p className="mt-6 max-w-md text-[16px] leading-relaxed text-taupe">{signature.description}</p>}
+              <p className="mt-8 font-serif text-[32px] text-bordeaux-900">{formatPrice(signature.price)}</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href={`/produit/${signature.slug}`} className="btn-gold px-8">
+                <Link href={`/produit/${signature.slug}`} className="btn-primary px-8">
                   Découvrir la pièce <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             </Reveal>
             <Reveal delay={0.1} className="lg:col-span-7">
               <div className="grid grid-cols-5 gap-4">
-                <Link href={`/produit/${signature.slug}`} className={`group relative aspect-[3/4] ${signatureExtras.length ? "col-span-3" : "col-span-5 sm:col-span-3 sm:col-start-2"} overflow-hidden rounded-[1.75rem] ring-1 ring-or-300/20`}>
+                <Link href={`/produit/${signature.slug}`} className={`group relative aspect-[3/4] ${signatureExtras.length ? "col-span-3" : "col-span-5 sm:col-span-3 sm:col-start-2"} overflow-hidden rounded-[1.75rem] ring-1 ring-sable`}>
                   <Image src={signature.images[0]} alt={signature.name} fill sizes="(min-width:1024px) 34vw, 60vw" className="object-cover transition-transform duration-[1.2s] ease-luxe group-hover:scale-105" style={focusStyle(signature.images[0])} />
                 </Link>
                 {signatureExtras.length > 0 && (
                   <div className="col-span-2 flex flex-col gap-4 pt-12">
                     {signatureExtras.map((src) => (
-                      <div key={src} className="relative aspect-square overflow-hidden rounded-[1.5rem] ring-1 ring-or-300/20">
+                      <div key={src} className="relative aspect-square overflow-hidden rounded-[1.5rem] ring-1 ring-sable">
                         <Image src={src} alt="" fill sizes="(min-width:1024px) 22vw, 40vw" className="object-cover" style={focusStyle(src)} />
                       </div>
                     ))}
@@ -251,14 +251,14 @@ export default async function HomePage() {
       {/* 10. La boutique */}
       {HAS_ADDRESS && (
         <section className="container pb-20 md:pb-28">
-          <div className="grid overflow-hidden rounded-[2rem] bg-bordeaux-950 text-white lg:grid-cols-2">
+          <div className="grid overflow-hidden rounded-[2rem] bg-champagne lg:grid-cols-2">
             <div className="relative p-8 md:p-14">
-              <p className="eyebrow text-or-300">Notre boutique</p>
-              <h2 className="display mt-4 text-[36px] md:text-[48px]">Venez nous rendre visite</h2>
-              <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-white/65">Essayez nos bijoux sur place et laissez-vous conseiller par la maison.</p>
-              <ul className="mt-9 space-y-5 text-[15px] text-white/85">
+              <p className="eyebrow text-or-700">Notre boutique</p>
+              <h2 className="display mt-4 text-[36px] text-bordeaux-900 md:text-[48px]">Venez nous rendre visite</h2>
+              <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-taupe">Essayez nos bijoux sur place et laissez-vous conseiller par la maison.</p>
+              <ul className="mt-9 space-y-5 text-[15px] text-encre">
                 <li className="flex gap-4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-or-300/40 text-or-300">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-or-400/60 bg-white text-or-700">
                     <MapPin className="h-[18px] w-[18px]" strokeWidth={1.6} />
                   </span>
                   <span>
@@ -269,7 +269,7 @@ export default async function HomePage() {
                 </li>
                 {STORE.hours && (
                   <li className="flex items-center gap-4">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-or-300/40 text-or-300">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-or-400/60 bg-white text-or-700">
                       <Clock className="h-[18px] w-[18px]" strokeWidth={1.6} />
                     </span>
                     Ouvert de {STORE.hours}
@@ -277,21 +277,21 @@ export default async function HomePage() {
                 )}
                 {STORE.phone && (
                   <li className="flex items-center gap-4">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-or-300/40 text-or-300">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-or-400/60 bg-white text-or-700">
                       <Phone className="h-[18px] w-[18px]" strokeWidth={1.6} />
                     </span>
-                    <a href={STORE.phoneHref} className="font-semibold tabular-nums hover:text-or-200">
+                    <a href={STORE.phoneHref} className="font-semibold tabular-nums hover:text-or-700">
                       {[STORE.contactName, STORE.phone].filter(Boolean).join(" · ")}
                     </a>
                   </li>
                 )}
               </ul>
               <div className="mt-10 flex flex-wrap gap-3">
-                <a href={STORE.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-gold">
+                <a href={STORE.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
                   Itinéraire <ArrowRight className="h-4 w-4" />
                 </a>
                 {STORE.phone && (
-                  <a href={STORE.phoneHref} className="btn-outline-light">
+                  <a href={STORE.phoneHref} className="btn-outline">
                     <Phone className="h-4 w-4" /> Appeler
                   </a>
                 )}
