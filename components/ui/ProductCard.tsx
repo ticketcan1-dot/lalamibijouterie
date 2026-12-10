@@ -24,7 +24,7 @@ export function ProductCard({ product, priority, sizes = "(min-width:1280px) 22v
 
   return (
     <div className={cn("group relative", className)}>
-      <div className="relative aspect-[9/10] overflow-hidden md:aspect-[4/5] rounded-2xl bg-bordeaux-50">
+      <div className="relative aspect-[4/5] overflow-hidden md:aspect-[3/4] rounded-2xl bg-bordeaux-50">
         <Link href={href} tabIndex={-1} aria-hidden className="absolute inset-0 block cursor-pointer">
           {main ? (
             <Image

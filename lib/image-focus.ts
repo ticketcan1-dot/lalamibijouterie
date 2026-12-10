@@ -39,7 +39,8 @@ export function focusStyle(src?: string | null): CSSProperties | undefined {
 
 /** Formats d'affichage réels, pour l'aperçu du recadrage dans l'admin. */
 export const PRODUCT_FRAMES: Frame[] = [
-  { label: "Carte boutique", w: 240, h: 300 },
+  { label: "Carte boutique (ordinateur)", w: 225, h: 300 },
+  { label: "Carte boutique (téléphone)", w: 240, h: 300 },
   { label: "Fiche produit", w: 300, h: 300 },
 ];
 
