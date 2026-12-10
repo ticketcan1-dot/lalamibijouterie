@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { cn } from "@/lib/cn";
+import { focusStyle } from "@/lib/image-focus";
 
 export function ProductGallery({ images, name, overlay }: { images: string[]; name: string; /** Élément posé en bas de la photo (mobile), ex. bouton Commander */ overlay?: React.ReactNode }) {
   const [active, setActive] = useState(0);
@@ -33,7 +34,7 @@ export function ProductGallery({ images, name, overlay }: { images: string[]; na
         <div ref={track} onScroll={onTrackScroll} className="scrollbar-none -mx-5 flex snap-x snap-mandatory overflow-x-auto">
           {list.map((src, i) => (
             <div key={src} className="relative aspect-square w-full shrink-0 snap-center bg-[#F6F6F4]">
-              <Image src={src} alt={`${name} — vue ${i + 1}`} fill priority={i === 0} sizes="100vw" className="object-cover mix-blend-multiply" />
+              <Image src={src} alt={`${name} — vue ${i + 1}`} fill priority={i === 0} sizes="100vw" className="object-cover mix-blend-multiply" style={focusStyle(src)} />
             </div>
           ))}
         </div>
@@ -64,7 +65,7 @@ export function ProductGallery({ images, name, overlay }: { images: string[]; na
                   i === active ? "ring-bordeaux-900" : "ring-transparent opacity-70 hover:opacity-100"
                 )}
               >
-                <Image src={src} alt="" fill sizes="80px" className="object-cover mix-blend-multiply" />
+                <Image src={src} alt="" fill sizes="80px" className="object-cover mix-blend-multiply" style={focusStyle(src)} />
               </button>
             ))}
           </div>
@@ -90,7 +91,7 @@ export function ProductGallery({ images, name, overlay }: { images: string[]; na
                 priority
                 sizes="(min-width:1024px) 50vw, 100vw"
                 className="object-cover mix-blend-multiply transition-transform duration-300 ease-out"
-                style={zoom ? { transform: "scale(1.8)", transformOrigin: `${zoom.x}% ${zoom.y}%` } : undefined}
+                style={zoom ? { transform: "scale(1.8)", transformOrigin: `${zoom.x}% ${zoom.y}%` } : focusStyle(list[active])}
               />
             </motion.div>
           </AnimatePresence>

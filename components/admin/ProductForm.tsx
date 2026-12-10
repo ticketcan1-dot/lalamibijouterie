@@ -7,6 +7,7 @@ import { saveProduct, type ActionState } from "@/app/admin/actions";
 import { slugify } from "@/lib/format";
 import { SHIPPING_FEE } from "@/lib/pricing";
 import type { Collection, Product } from "@/lib/types";
+import { PRODUCT_FRAMES } from "@/lib/image-focus";
 import { ImageUploader } from "./ImageUploader";
 import { PriceFields } from "./PriceFields";
 import { Card } from "./ui";
@@ -91,7 +92,7 @@ export function ProductForm({ product, collections }: { product?: Product; colle
         </Card>
 
         <Card title="Images">
-          <ImageUploader name="images" initial={product?.images ?? []} folder="produits" />
+          <ImageUploader name="images" initial={product?.images ?? []} folder="produits" frames={PRODUCT_FRAMES} />
           <p className="mt-3 text-[12px] text-taupe">La première image est affichée dans la boutique ; la deuxième apparaît au survol.</p>
         </Card>
       </div>

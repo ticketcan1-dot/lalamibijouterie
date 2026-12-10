@@ -7,6 +7,7 @@ import { formatPrice } from "@/lib/format";
 import { percentFromPrices } from "@/lib/pricing";
 import { getAdmin } from "@/lib/supabase/server";
 import type { Product } from "@/lib/types";
+import { focusStyle } from "@/lib/image-focus";
 
 export const metadata = { title: "Produits" };
 
@@ -92,7 +93,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
                   <td className="px-5 py-3">
                     <Link href={`/admin/produits/${p.id}`} className="flex items-center gap-3">
                       <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded bg-[#F6F6F4]">
-                        {p.images[0] && <Image src={p.images[0]} alt="" fill sizes="48px" className="object-cover mix-blend-multiply" />}
+                        {p.images[0] && <Image style={focusStyle(p.images[0])} src={p.images[0]} alt="" fill sizes="48px" className="object-cover mix-blend-multiply" />}
                       </span>
                       <span>
                         <span className="flex items-center gap-1.5 font-medium text-encre hover:underline">

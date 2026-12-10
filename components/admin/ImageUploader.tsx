@@ -1,10 +1,13 @@
 "use client";
 
-import { ImagePlus, LoaderCircle, Star, X } from "lucide-react";
+import { Crop, ImagePlus, LoaderCircle, Star, X } from "lucide-react";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { compressImage } from "@/lib/compress-image";
+import { focusStyle, parseFocus, withFocus } from "@/lib/image-focus";
+import type { Frame } from "@/lib/site-images";
+import { CropModal } from "./CropModal";
 import { createClient } from "@/lib/supabase/client";
 
 const MAX_MB = 15;
@@ -16,10 +19,13 @@ type Props = {
   folder: "produits" | "collections";
   /** "json" : tableau JSON dans un seul champ ; "single" : l'URL seule */
   format?: "json" | "single";
+  /** Formats où l'image est affichée sur le site : bouton « Recadrer » avec aperçu */
+  frames?: Frame[];
 };
 
 /** Téléverse les images dans le bucket Supabase « images » et expose leurs URL publiques au formulaire. */
-export function ImageUploader({ name, initial, multiple = true, folder, format = "json" }: Props) {
+export function ImageUploader({ name, initial, multiple = true, folder, format = "json", frames }: Props) {
+  const [cropping, setCropping] = useState<number | null>(null);
   const [images, setImages] = useState<string[]>(initial);
   const [uploading, setUploading] = useState(0);
   const [error, setError] = useState("");
@@ -79,7 +85,16 @@ export function ImageUploader({ name, initial, multiple = true, folder, format =
         <ul className={cn("mb-4 grid gap-3", multiple ? "grid-cols-3 sm:grid-cols-4" : "grid-cols-1 sm:max-w-xs")}>
           {images.map((src, i) => (
             <li key={src + i} className="group relative aspect-square overflow-hidden rounded-md border border-sable bg-[#F6F6F4]">
-              <Image src={src} alt="" fill sizes="200px" className="object-cover mix-blend-multiply" />
+              <Image src={src} alt="" fill sizes="200px" className="object-cover mix-blend-multiply" style={focusStyle(src)} />
+              {frames && (
+                <button
+                  type="button"
+                  onClick={() => setCropping(i)}
+                  className="absolute inset-x-1.5 bottom-1.5 inline-flex min-h-[34px] cursor-pointer items-center justify-center gap-1.5 rounded-md bg-white/95 text-[12px] font-semibold text-bordeaux-900 shadow hover:bg-white"
+                >
+                  <Crop className="h-3.5 w-3.5" /> Recadrer
+                </button>
+              )}
               {multiple && i === 0 && (
                 <span className="absolute left-2 top-2 rounded bg-bordeaux-900 px-2 py-0.5 text-[10px] uppercase tracking-wider text-or-200">Principale</span>
               )}
@@ -160,6 +175,19 @@ export function ImageUploader({ name, initial, multiple = true, folder, format =
         <p role="alert" className="mt-2 text-[13px] text-bordeaux-600">
           {error}
         </p>
+      )}
+      {frames && cropping !== null && images[cropping] && (
+        <CropModal
+          image={parseFocus(images[cropping])}
+          frames={frames}
+          title={multiple ? (cropping === 0 ? "Image principale" : `Image ${cropping + 1}`) : "Image de la collection"}
+          onClose={() => setCropping(null)}
+          onApply={(img) => {
+            const i = cropping;
+            setImages((prev) => prev.map((s, j) => (j === i ? withFocus(s, img) : s)));
+            setCropping(null);
+          }}
+        />
       )}
     </div>
   );

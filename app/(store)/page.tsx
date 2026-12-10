@@ -10,6 +10,7 @@ import { HAS_ADDRESS, SOCIAL_LINKS, STORE } from "@/lib/constants";
 import { getBestSellers, getCollections, getHomeImages, getNewArrivals } from "@/lib/data";
 import { formatPrice } from "@/lib/format";
 import { imageStyle } from "@/lib/site-images";
+import { focusStyle } from "@/lib/image-focus";
 
 export const revalidate = 3600;
 
@@ -69,7 +70,7 @@ export default async function HomePage() {
                 <RevealItem key={c.id} className="w-[72vw] shrink-0 snap-start sm:w-[44vw] lg:w-auto">
                   <Link href={`/collections/${c.slug}`} className={`group relative block overflow-hidden rounded-[1.75rem] bg-bordeaux-900 ${i % 2 ? "lg:mt-12" : ""}`}>
                     <span className="relative block aspect-[3/4]">
-                      {c.image_url && <Image src={c.image_url} alt="" fill sizes="(min-width:1024px) 19vw, 72vw" className="object-cover transition-transform duration-[1.2s] ease-luxe group-hover:scale-110" />}
+                      {c.image_url && <Image src={c.image_url} alt="" fill sizes="(min-width:1024px) 19vw, 72vw" className="object-cover transition-transform duration-[1.2s] ease-luxe group-hover:scale-110" style={focusStyle(c.image_url)} />}
                       <span className="absolute inset-0 bg-gradient-to-t from-bordeaux-950/85 via-bordeaux-950/10 to-transparent" />
                     </span>
                     <span className="absolute inset-x-0 bottom-0 p-5 text-white">
@@ -171,13 +172,13 @@ export default async function HomePage() {
             <Reveal delay={0.1} className="lg:col-span-7">
               <div className="grid grid-cols-5 gap-4">
                 <Link href={`/produit/${signature.slug}`} className={`group relative aspect-[3/4] ${signatureExtras.length ? "col-span-3" : "col-span-5 sm:col-span-3 sm:col-start-2"} overflow-hidden rounded-[1.75rem] ring-1 ring-or-300/20`}>
-                  <Image src={signature.images[0]} alt={signature.name} fill sizes="(min-width:1024px) 34vw, 60vw" className="object-cover transition-transform duration-[1.2s] ease-luxe group-hover:scale-105" />
+                  <Image src={signature.images[0]} alt={signature.name} fill sizes="(min-width:1024px) 34vw, 60vw" className="object-cover transition-transform duration-[1.2s] ease-luxe group-hover:scale-105" style={focusStyle(signature.images[0])} />
                 </Link>
                 {signatureExtras.length > 0 && (
                   <div className="col-span-2 flex flex-col gap-4 pt-12">
                     {signatureExtras.map((src) => (
                       <div key={src} className="relative aspect-square overflow-hidden rounded-[1.5rem] ring-1 ring-or-300/20">
-                        <Image src={src} alt="" fill sizes="(min-width:1024px) 22vw, 40vw" className="object-cover" />
+                        <Image src={src} alt="" fill sizes="(min-width:1024px) 22vw, 40vw" className="object-cover" style={focusStyle(src)} />
                       </div>
                     ))}
                   </div>
@@ -229,7 +230,7 @@ export default async function HomePage() {
             {gallery.map((p) => (
               <RevealItem key={p.id}>
                 <Link href={`/produit/${p.slug}`} className="group relative block aspect-square overflow-hidden rounded-xl bg-bordeaux-50">
-                  <Image src={p.images[0]} alt={p.name} fill sizes="(min-width:1024px) 17vw, 50vw" className="object-cover transition-transform duration-700 ease-luxe group-hover:scale-110" />
+                  <Image src={p.images[0]} alt={p.name} fill sizes="(min-width:1024px) 17vw, 50vw" className="object-cover transition-transform duration-700 ease-luxe group-hover:scale-110" style={focusStyle(p.images[0])} />
                   <span className="absolute inset-0 flex items-center justify-center bg-bordeaux-950/0 text-white opacity-0 transition-all duration-500 group-hover:bg-bordeaux-950/45 group-hover:opacity-100">
                     <ArrowUpRight className="h-7 w-7" strokeWidth={1.4} />
                   </span>

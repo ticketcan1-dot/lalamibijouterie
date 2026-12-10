@@ -6,6 +6,7 @@ import { useActionState, useState } from "react";
 import { saveCollection } from "@/app/admin/actions";
 import { slugify } from "@/lib/format";
 import type { Collection } from "@/lib/types";
+import { COLLECTION_FRAMES } from "@/lib/image-focus";
 import { ImageUploader } from "./ImageUploader";
 import { Toggle } from "./ProductForm";
 import { Card } from "./ui";
@@ -63,7 +64,7 @@ export function CollectionForm({ collection }: { collection?: Collection }) {
           </div>
         </Card>
         <Card title="Visuel de la collection">
-          <ImageUploader name="image_url" initial={collection?.image_url ? [collection.image_url] : []} multiple={false} folder="collections" format="single" />
+          <ImageUploader name="image_url" initial={collection?.image_url ? [collection.image_url] : []} multiple={false} folder="collections" format="single" frames={COLLECTION_FRAMES} />
           <p className="mt-3 text-[12px] text-taupe">Image utilisée en bannière et sur l&apos;accueil. Format paysage ou portrait, haute résolution.</p>
         </Card>
       </div>

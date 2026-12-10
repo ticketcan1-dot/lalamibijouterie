@@ -10,7 +10,9 @@ type LoaderArgs = { src: string; width: number; quality?: number };
 const SUPABASE_PUBLIC = "/storage/v1/object/public/";
 const SUPABASE_RENDER = "/storage/v1/render/image/public/";
 
-export default function imageLoader({ src, width, quality }: LoaderArgs) {
+export default function imageLoader({ src: raw, width, quality }: LoaderArgs) {
+  // Le cadrage (#f=…) ne sert qu'à l'affichage : on charge l'image sans
+  const src = raw.split("#")[0];
   if (src.startsWith("https://images.unsplash.com")) {
     const url = new URL(src);
     url.searchParams.set("auto", "format");

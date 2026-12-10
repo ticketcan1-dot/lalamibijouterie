@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/shop/Breadcrumbs";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { getCollections } from "@/lib/data";
+import { focusStyle } from "@/lib/image-focus";
 
 export const revalidate = 3600;
 export const metadata: Metadata = { title: "Collections" };
@@ -43,6 +44,7 @@ export default async function CollectionsPage() {
                         priority={i < 2}
                         sizes="(min-width:768px) 50vw, 100vw"
                         className="object-cover transition-transform duration-[1.2s] ease-luxe group-hover:scale-[1.05]"
+                        style={focusStyle(c.image_url)}
                       />
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-bordeaux-950/50 to-transparent" />

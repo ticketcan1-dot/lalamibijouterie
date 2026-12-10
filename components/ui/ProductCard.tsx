@@ -6,6 +6,7 @@ import { getPromo } from "@/lib/pricing";
 import type { Product } from "@/lib/types";
 import { cn } from "@/lib/cn";
 import { QuickAdd } from "./QuickAdd";
+import { focusStyle } from "@/lib/image-focus";
 
 type ProductCardProps = {
   product: Product;
@@ -33,6 +34,7 @@ export function ProductCard({ product, priority, sizes = "(min-width:1280px) 22v
               priority={priority}
               sizes={sizes}
               className={cn("object-cover transition-all duration-700 ease-luxe group-hover:scale-[1.05]", hover && "group-hover:opacity-0")}
+              style={focusStyle(main)}
             />
           ) : (
             <div className="flex h-full items-center justify-center font-script text-5xl text-or-500">L</div>
@@ -44,6 +46,7 @@ export function ProductCard({ product, priority, sizes = "(min-width:1280px) 22v
               fill
               sizes={sizes}
               className="object-cover opacity-0 transition-all duration-700 ease-luxe group-hover:scale-[1.05] group-hover:opacity-100"
+              style={focusStyle(hover)}
             />
           )}
           <div className="pointer-events-none absolute left-3 right-3 top-3 flex flex-wrap items-center gap-1.5">
